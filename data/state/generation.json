@@ -560,11 +560,11 @@
     "updatedAt": "2026-11-28T10:25:28.231Z"
   },
   "Q0081": {
-    "status": "ready",
+    "status": "pending",
     "attempts": 3,
     "inputHash": "ac3f1dba313ee27fa95fe3aeb6ea50cf642960c31173f9c88cffff5091dee64d",
     "sourceHash": "06ddc3189abf10124e1816a163352b37508fb493b214168ec9ab77d4d2d1a692",
-    "updatedAt": "2026-10-25T02:44:34.578Z"
+    "updatedAt": "2026-11-29T10:26:46.686Z"
   },
   "Q0082": {
     "status": "ready",
@@ -2360,10 +2360,10 @@
   },
   "Q0338": {
     "status": "ready",
-    "attempts": 2,
-    "inputHash": "1bcbaeb6a01953e8fa69160d1502c0ed6d93827ae88535895a59545c6efbff46",
-    "sourceHash": "a47ef584cbc5f89e9e5f738f78a193f66323146ef533b83e963e72eacb828d61",
-    "updatedAt": "2026-11-07T02:27:29.983Z"
+    "attempts": 3,
+    "inputHash": "4d534842778ece5b6045e72ec61bc1d8f23e3d6658724b40a6d4144453580507",
+    "sourceHash": "7dfe7378b4fd28dc643c7854b64c1100a567c5352f42d6ef0187bfca3ca1ed4e",
+    "updatedAt": "2026-11-29T10:20:46.453Z"
   },
   "Q0339": {
     "status": "pending",
@@ -3444,18 +3444,18 @@
     "updatedAt": "2026-09-21T02:24:22.029Z"
   },
   "Q0493": {
-    "status": "ready",
+    "status": "pending",
     "attempts": 2,
     "inputHash": "990f4f275d1ecf53c143a26be568d9eb50dc227346fc48d319e8aa3205b6e1f7",
     "sourceHash": "06ddc3189abf10124e1816a163352b37508fb493b214168ec9ab77d4d2d1a692",
-    "updatedAt": "2026-11-13T09:44:07.248Z"
+    "updatedAt": "2026-11-29T10:26:46.687Z"
   },
   "Q0494": {
-    "status": "ready",
+    "status": "pending",
     "attempts": 3,
     "inputHash": "98c3a8a68c34592d9ddec7527486f44331cebbd8a59c3ccf5e84f882d0399be3",
     "sourceHash": "06ddc3189abf10124e1816a163352b37508fb493b214168ec9ab77d4d2d1a692",
-    "updatedAt": "2026-11-15T09:28:09.541Z"
+    "updatedAt": "2026-11-29T10:26:46.687Z"
   },
   "Q0495": {
     "status": "ready",
@@ -3487,10 +3487,10 @@
   },
   "Q0499": {
     "status": "ready",
-    "attempts": 2,
-    "inputHash": "0d473fbd40b4f9766f8cd0cfd399da20becb0600067b6bf3a4d9fab7c2544cc9",
-    "sourceHash": "9096cd2ea3d22c991fb5c6dd3731c347a011657be6116a00f1a9a77158f3993d",
-    "updatedAt": "2026-11-14T09:01:10.872Z"
+    "attempts": 3,
+    "inputHash": "820952a72b882ff7fca8577f8608ed682e9ad284b590b3edebb5114998f4211f",
+    "sourceHash": "ab4db1ffcd941b2bf998a1ef36731437073cb9c0f3cfd68f0e1bfd3dc2ec901a",
+    "updatedAt": "2026-11-29T10:22:15.272Z"
   },
   "Q0500": {
     "status": "ready",
@@ -3515,17 +3515,17 @@
   },
   "Q0503": {
     "status": "ready",
-    "attempts": 2,
-    "inputHash": "9d86ce81620f4764f7cbe1ec4e4ac6cb274f7544719df79df2a8283949097a01",
-    "sourceHash": "e5e1a21074d3249bd065f7f21ac574921f013c744712ee8bffcf09f228c3cb8b",
-    "updatedAt": "2026-11-14T09:04:10.600Z"
+    "attempts": 3,
+    "inputHash": "82a75ac554006e7c1932ecd413f4396a7d1826cdfcb56b9fd05b3883b5f61da3",
+    "sourceHash": "6e340d174309ee690c44b313287e3d9de71b3cb35551ac556528901fbedba435",
+    "updatedAt": "2026-11-29T10:23:47.213Z"
   },
   "Q0504": {
     "status": "ready",
-    "attempts": 3,
-    "inputHash": "07c4d6a3fa30ccf1ebae31f294cecf7b536b3a00fd09f0707b0bd2e58e8a74c4",
-    "sourceHash": "e5e1a21074d3249bd065f7f21ac574921f013c744712ee8bffcf09f228c3cb8b",
-    "updatedAt": "2026-11-14T09:05:36.513Z"
+    "attempts": 4,
+    "inputHash": "0f29a156fb6ee442c2f4148c78bd07df269b0629bb0df0b587a167e2d0c4435f",
+    "sourceHash": "6e340d174309ee690c44b313287e3d9de71b3cb35551ac556528901fbedba435",
+    "updatedAt": "2026-11-29T10:25:14.419Z"
   },
   "Q0505": {
     "status": "ready",
@@ -3725,10 +3725,10 @@
   },
   "Q0533": {
     "status": "ready",
-    "attempts": 3,
-    "inputHash": "b9717a727d43010e201c274da48d7b6cbdac2c14d35566b86d8f7dc6c5c35b88",
-    "sourceHash": "06ddc3189abf10124e1816a163352b37508fb493b214168ec9ab77d4d2d1a692",
-    "updatedAt": "2026-11-17T10:44:27.609Z"
+    "attempts": 4,
+    "inputHash": "79402c9ecf8cc1501fc72c069bae46251d0b0f3156f3ed1e5908ddac388eff27",
+    "sourceHash": "5f23bf2e6689f5ed75aebae007d123198e7787ea3e0e9ccc2fa4571ab9d4c8bb",
+    "updatedAt": "2026-11-29T10:26:46.567Z"
   },
   "Q0534": {
     "status": "pending",

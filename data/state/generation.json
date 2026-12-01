@@ -274,10 +274,10 @@
   },
   "Q0040": {
     "status": "ready",
-    "attempts": 4,
-    "inputHash": "1e95f40d48103b902c0aab29235089a56c77f553ccadfd614261cdd955786600",
-    "sourceHash": "ff97c67a771bdcc5ea4abf5ce6ba6ef7cfdc51b70b4925b1e41c5447b9176776",
-    "updatedAt": "2026-10-23T02:42:50.818Z"
+    "attempts": 5,
+    "inputHash": "4a7e677e00931925b493e36ab22f85517a74ee4ba630fb9c97df0f32e936128a",
+    "sourceHash": "e7d7643d6b54aa376cd2b42da4bfe013a5e24af0294aa2e2aa19a1f43fc494d2",
+    "updatedAt": "2026-12-01T19:13:33.320Z"
   },
   "Q0041": {
     "status": "pending",
@@ -414,10 +414,10 @@
   },
   "Q0060": {
     "status": "ready",
-    "attempts": 4,
-    "inputHash": "37869faa05ffd1b0e65dd535354d383203ee87fe0c4a19998f01a9a577553279",
-    "sourceHash": "591f69871dd604618df9eb4f6ea3303498773c5cbaef221b6080971e27acd6da",
-    "updatedAt": "2026-10-28T02:36:49.273Z"
+    "attempts": 5,
+    "inputHash": "82f627ee0b06a15c064c6436adfec649811cf52ed5a14c49b7f3dca4a391dd84",
+    "sourceHash": "2b1780ee4aab8f615b749853eb7dc2a39d3eca3087f8c3352bbf505e11fbe939",
+    "updatedAt": "2026-12-01T19:15:06.546Z"
   },
   "Q0061": {
     "status": "ready",
@@ -2772,11 +2772,11 @@
     "updatedAt": "2026-09-21T02:24:22.018Z"
   },
   "Q0397": {
-    "status": "pending",
-    "attempts": 0,
-    "inputHash": "751f2f187720894f5f4a4c125e08088cb4c87b0807be6a7b64b47cec79a7fc0c",
-    "error": "No supported extracted source material is available yet.",
-    "updatedAt": "2026-09-21T02:24:22.018Z"
+    "status": "ready",
+    "attempts": 1,
+    "inputHash": "5f290dc712d75f4f3012bda27269375dd6456b0e3f40fbaab86b802c682e4852",
+    "sourceHash": "b44bd46f058f7a936c9a3936d71dbb49a7334a2df015a9701cb960d7c0436309",
+    "updatedAt": "2026-12-01T19:16:43.766Z"
   },
   "Q0398": {
     "status": "pending",

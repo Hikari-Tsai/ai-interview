@@ -8,7 +8,7 @@
   "tags": [
     "finetuning"
   ],
-  "originalAnswer": "- Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk) and [How does Model Quantization work?](https://outcomeschool.com/blog/how-does-model-quantization-work)",
+  "originalAnswer": "- Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk) and [How does Model Quantization work?](https://outcomeschool.com/blog/how-does-model-quantization-work) and [How does QLoRA fine-tune on one GPU?](https://outcomeschool.com/blog/quantized-low-rank-adaptation-qlora)",
   "links": [
     {
       "title": "AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization",
@@ -17,17 +17,21 @@
     {
       "title": "How does Model Quantization work?",
       "url": "https://outcomeschool.com/blog/how-does-model-quantization-work"
+    },
+    {
+      "title": "How does QLoRA fine-tune on one GPU?",
+      "url": "https://outcomeschool.com/blog/quantized-low-rank-adaptation-qlora"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "1d8a413563ff671766f1b1f5091a68aa50dbbfe5",
+    "commit": "0d94511427fc143ca5345cc3d79292b6011ab8c4",
     "path": "README.md",
     "lineStart": 285,
     "lineEnd": 287,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/1d8a413563ff671766f1b1f5091a68aa50dbbfe5/README.md#L285-L287"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/0d94511427fc143ca5345cc3d79292b6011ab8c4/README.md#L285-L287"
   },
-  "contentHash": "0ff28f1453a05deb8c3a98a260f657ed4aee5b29808ac64a273c2880fb540e8f",
+  "contentHash": "c087682f083b84bbf539a61b093c85457982a4490a0dfdb82db1caa4f5f6b39d",
   "id": "Q0060",
   "number": 60,
   "active": true

@@ -9,17 +9,22 @@
     "evaluation",
     "production"
   ],
-  "originalAnswer": "",
-  "links": [],
+  "originalAnswer": "- Answer: [How do data drift and concept drift differ?](https://outcomeschool.com/blog/data-drift-vs-concept-drift)",
+  "links": [
+    {
+      "title": "How do data drift and concept drift differ?",
+      "url": "https://outcomeschool.com/blog/data-drift-vs-concept-drift"
+    }
+  ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "1d8a413563ff671766f1b1f5091a68aa50dbbfe5",
+    "commit": "0d94511427fc143ca5345cc3d79292b6011ab8c4",
     "path": "README.md",
     "lineStart": 1342,
-    "lineEnd": 1342,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/1d8a413563ff671766f1b1f5091a68aa50dbbfe5/README.md#L1342-L1342"
+    "lineEnd": 1343,
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/0d94511427fc143ca5345cc3d79292b6011ab8c4/README.md#L1342-L1343"
   },
-  "contentHash": "9a3be843a074318aa5bde70e2a393220d410d2dbae0ce243d1804bc495517395",
+  "contentHash": "ab5592a8b67d2221144bef2504d0864af7030e2fcf6100be901fd7a7938835fd",
   "id": "Q0397",
   "number": 397,
   "active": true

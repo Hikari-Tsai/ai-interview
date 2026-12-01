@@ -7,7 +7,7 @@
     "rag",
     "production"
   ],
-  "originalAnswer": "- Answer: [How does Approximate Nearest Neighbor (ANN) search work?](https://outcomeschool.com/blog/how-does-approximate-nearest-neighbor-ann-search-work) and [How does a Vector Database work?](https://outcomeschool.com/blog/how-does-a-vector-database-work)",
+  "originalAnswer": "- Answer: [How does Approximate Nearest Neighbor (ANN) search work?](https://outcomeschool.com/blog/how-does-approximate-nearest-neighbor-ann-search-work) and [How does a Vector Database work?](https://outcomeschool.com/blog/how-does-a-vector-database-work) and [How does HNSW work?](https://outcomeschool.com/blog/hierarchical-navigable-small-world-hnsw)",
   "links": [
     {
       "title": "How does Approximate Nearest Neighbor (ANN) search work?",
@@ -16,17 +16,21 @@
     {
       "title": "How does a Vector Database work?",
       "url": "https://outcomeschool.com/blog/how-does-a-vector-database-work"
+    },
+    {
+      "title": "How does HNSW work?",
+      "url": "https://outcomeschool.com/blog/hierarchical-navigable-small-world-hnsw"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "1d8a413563ff671766f1b1f5091a68aa50dbbfe5",
+    "commit": "0d94511427fc143ca5345cc3d79292b6011ab8c4",
     "path": "README.md",
     "lineStart": 231,
     "lineEnd": 232,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/1d8a413563ff671766f1b1f5091a68aa50dbbfe5/README.md#L231-L232"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/0d94511427fc143ca5345cc3d79292b6011ab8c4/README.md#L231-L232"
   },
-  "contentHash": "0c791baee24b46824adbb846dd07940e8af5001762ed3ebe033facc70ec3e357",
+  "contentHash": "91ddb90d416c7ad1ee6fb197682047b7d9c16b644e01a71114cffc4b060d6deb",
   "id": "Q0040",
   "number": 40,
   "active": true

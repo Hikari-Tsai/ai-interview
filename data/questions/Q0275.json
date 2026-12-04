@@ -9,7 +9,7 @@
     "llm",
     "inference"
   ],
-  "originalAnswer": "- Answer: [KV Cache Compression](https://outcomeschool.com/blog/kv-cache-compression) and [Grouped Query Attention](https://outcomeschool.com/blog/grouped-query-attention)",
+  "originalAnswer": "- Answer: [KV Cache Compression](https://outcomeschool.com/blog/kv-cache-compression), [Grouped Query Attention](https://outcomeschool.com/blog/grouped-query-attention) and [How does Multi-Head Latent Attention work?](https://outcomeschool.com/blog/multi-head-latent-attention-mla)",
   "links": [
     {
       "title": "KV Cache Compression",
@@ -18,17 +18,21 @@
     {
       "title": "Grouped Query Attention",
       "url": "https://outcomeschool.com/blog/grouped-query-attention"
+    },
+    {
+      "title": "How does Multi-Head Latent Attention work?",
+      "url": "https://outcomeschool.com/blog/multi-head-latent-attention-mla"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "0d94511427fc143ca5345cc3d79292b6011ab8c4",
+    "commit": "f5a3d43ccb58fa92e896f6eafe57acdf753228c8",
     "path": "README.md",
-    "lineStart": 897,
-    "lineEnd": 898,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/0d94511427fc143ca5345cc3d79292b6011ab8c4/README.md#L897-L898"
+    "lineStart": 898,
+    "lineEnd": 899,
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/f5a3d43ccb58fa92e896f6eafe57acdf753228c8/README.md#L898-L899"
   },
-  "contentHash": "bf51241cd60919bc0fd0024111b9a852c136306fd85c6d9d311a77c8cc3e9ec7",
+  "contentHash": "fb79c310dbe57a6b981fce852ae427957bf6b1dad5ccaa59155d82c291ee4726",
   "id": "Q0275",
   "number": 275,
   "active": true

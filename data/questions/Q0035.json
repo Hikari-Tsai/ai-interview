@@ -9,22 +9,26 @@
     "rag",
     "evaluation"
   ],
-  "originalAnswer": "- Answer: [LLM Evaluation](https://outcomeschool.com/blog/llm-evaluation)",
+  "originalAnswer": "- Answer: [LLM Evaluation](https://outcomeschool.com/blog/llm-evaluation) and [How do you evaluate a RAG system?](https://outcomeschool.com/blog/rag-evaluation)",
   "links": [
     {
       "title": "LLM Evaluation",
       "url": "https://outcomeschool.com/blog/llm-evaluation"
+    },
+    {
+      "title": "How do you evaluate a RAG system?",
+      "url": "https://outcomeschool.com/blog/rag-evaluation"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "0d94511427fc143ca5345cc3d79292b6011ab8c4",
+    "commit": "f5a3d43ccb58fa92e896f6eafe57acdf753228c8",
     "path": "README.md",
     "lineStart": 220,
     "lineEnd": 222,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/0d94511427fc143ca5345cc3d79292b6011ab8c4/README.md#L220-L222"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/f5a3d43ccb58fa92e896f6eafe57acdf753228c8/README.md#L220-L222"
   },
-  "contentHash": "1289e1fdbcc9bfa93dc776a943cf77947c68daf5db75e110d817244d1dd0c56f",
+  "contentHash": "dec043ccfd947d890a5867a938841ca1574717cafced0223efef444021ed1553",
   "id": "Q0035",
   "number": 35,
   "active": true

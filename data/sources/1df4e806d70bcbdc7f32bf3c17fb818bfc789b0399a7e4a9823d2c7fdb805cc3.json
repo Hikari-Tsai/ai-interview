@@ -1,7 +1,8 @@
 {
   "url": "https://outcomeschool.substack.com/p/positional-embeddings-in-llms",
   "title": "Positional Embeddings in LLMs",
-  "status": "ok",
+  "status": "failed",
   "contentHash": "de6643ca8777c0b3ca191dc05637bdbfdf8b9703b99a50cd9fd3fe03952f2e4a",
-  "checkedAt": "2026-11-26T10:50:47.469Z"
+  "checkedAt": "2026-12-04T03:08:18.906Z",
+  "error": "HTTP 403"
 }

@@ -6,17 +6,22 @@
   "tags": [
     "safety"
   ],
-  "originalAnswer": "",
-  "links": [],
+  "originalAnswer": "- Answer: [How does Mechanistic Interpretability work?](https://outcomeschool.com/blog/mechanistic-interpretability)",
+  "links": [
+    {
+      "title": "How does Mechanistic Interpretability work?",
+      "url": "https://outcomeschool.com/blog/mechanistic-interpretability"
+    }
+  ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "0d94511427fc143ca5345cc3d79292b6011ab8c4",
+    "commit": "f5a3d43ccb58fa92e896f6eafe57acdf753228c8",
     "path": "README.md",
     "lineStart": 353,
-    "lineEnd": 353,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/0d94511427fc143ca5345cc3d79292b6011ab8c4/README.md#L353-L353"
+    "lineEnd": 354,
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/f5a3d43ccb58fa92e896f6eafe57acdf753228c8/README.md#L353-L354"
   },
-  "contentHash": "46d7e1349fb37cb1b5a5eae1da21a37639597ac7166b2008d07a33ea753c4420",
+  "contentHash": "5ab85c8bb7b63993d65860b12f35d0537cfeb40ce64bd74bbb63be16c78bc5f7",
   "id": "Q0085",
   "number": 85,
   "active": true

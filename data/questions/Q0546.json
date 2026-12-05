@@ -8,22 +8,26 @@
   "tags": [
     "rag"
   ],
-  "originalAnswer": "- Answer: [How does keyword boosting help ASR recognize domain words?](https://outcomeschool.com/blog/keyword-boosting-in-asr)",
+  "originalAnswer": "- Answer: [How does keyword boosting help ASR recognize domain words?](https://outcomeschool.com/blog/keyword-boosting-in-asr) and [How does contextual biasing teach ASR to recognize rare words?](https://outcomeschool.com/blog/contextual-biasing-in-asr)",
   "links": [
     {
       "title": "How does keyword boosting help ASR recognize domain words?",
       "url": "https://outcomeschool.com/blog/keyword-boosting-in-asr"
+    },
+    {
+      "title": "How does contextual biasing teach ASR to recognize rare words?",
+      "url": "https://outcomeschool.com/blog/contextual-biasing-in-asr"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "f5a3d43ccb58fa92e896f6eafe57acdf753228c8",
+    "commit": "67a7fed45a73ca23b338c03745f01b8aa18d0d21",
     "path": "README.md",
     "lineStart": 1900,
     "lineEnd": 1901,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/f5a3d43ccb58fa92e896f6eafe57acdf753228c8/README.md#L1900-L1901"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/67a7fed45a73ca23b338c03745f01b8aa18d0d21/README.md#L1900-L1901"
   },
-  "contentHash": "0dc73898d5723c2903879f1d2b46468d8f934c7604c76039d0a531bbf612dccb",
+  "contentHash": "4d66fba8d06a1a18805db470b08a957fcf043fcb291d9b6d9c27ae81428075b3",
   "id": "Q0546",
   "number": 546,
   "active": true

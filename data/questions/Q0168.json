@@ -8,7 +8,7 @@
   "tags": [
     "llm"
   ],
-  "originalAnswer": "- Answer: [Self Attention in Transformers](https://outcomeschool.com/blog/self-attention-in-transformers) and [How does Sliding Window Attention work?](https://outcomeschool.com/blog/how-does-sliding-window-attention-work)",
+  "originalAnswer": "- Answer: [Self Attention in Transformers](https://outcomeschool.com/blog/self-attention-in-transformers) and [How does Sliding Window Attention work?](https://outcomeschool.com/blog/how-does-sliding-window-attention-work) and [How does Linear Attention work?](https://outcomeschool.com/blog/linear-attention)",
   "links": [
     {
       "title": "Self Attention in Transformers",
@@ -17,17 +17,21 @@
     {
       "title": "How does Sliding Window Attention work?",
       "url": "https://outcomeschool.com/blog/how-does-sliding-window-attention-work"
+    },
+    {
+      "title": "How does Linear Attention work?",
+      "url": "https://outcomeschool.com/blog/linear-attention"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "67a7fed45a73ca23b338c03745f01b8aa18d0d21",
+    "commit": "b22fa713a95b46434cf0f78a30cdf1d8563dc0a4",
     "path": "README.md",
     "lineStart": 564,
     "lineEnd": 565,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/67a7fed45a73ca23b338c03745f01b8aa18d0d21/README.md#L564-L565"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/b22fa713a95b46434cf0f78a30cdf1d8563dc0a4/README.md#L564-L565"
   },
-  "contentHash": "adebe0e375e162ac697627f8f3b7655deade73d93d006c6e154d958331ffbfc0",
+  "contentHash": "e5f3c81f47904225b5ff9c5cff566e0214d6ffccd06761b093a181600e3f0579",
   "id": "Q0168",
   "number": 168,
   "active": true

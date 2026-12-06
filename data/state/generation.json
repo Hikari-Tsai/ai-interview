@@ -638,10 +638,10 @@
   },
   "Q0092": {
     "status": "ready",
-    "attempts": 5,
-    "inputHash": "179f2f2a367f2611bc34f76130f4c1525a7e1555890fde24e1998296126b2154",
-    "sourceHash": "e175364faf133b6d99228bdde08dff701905653b42d8449c85560e3b7669c119",
-    "updatedAt": "2026-11-21T09:49:43.923Z"
+    "attempts": 6,
+    "inputHash": "133f5cfc29e206326915c820984b8c212c3e27594d308d45480bede126beaf6e",
+    "sourceHash": "b156d175f6d10b8daf2e2ec0e2151d31bd62dad257be797bde75ff65777dcd95",
+    "updatedAt": "2026-12-06T10:20:30.022Z"
   },
   "Q0093": {
     "status": "ready",
@@ -652,10 +652,10 @@
   },
   "Q0094": {
     "status": "ready",
-    "attempts": 2,
-    "inputHash": "4ffdbed944481ad0ff243966626b041443b019eaeba37ad78915eb5ae2653ef3",
-    "sourceHash": "8d8e0087ba11dbb0c41e5b8335df02d556efda3b14a1d620d0cefbb7e2eec69d",
-    "updatedAt": "2026-11-27T10:53:59.223Z"
+    "attempts": 3,
+    "inputHash": "d36bf408de78f22d77bcfb09c42d28da85907b62e0c60d61d1711157093af04a",
+    "sourceHash": "bc06c42a47f8a45847c223e061b9578a6ca887cdeeb28d2f14e8c3b69d013c3c",
+    "updatedAt": "2026-12-06T10:21:57.813Z"
   },
   "Q0095": {
     "status": "ready",
@@ -1170,10 +1170,10 @@
   },
   "Q0168": {
     "status": "ready",
-    "attempts": 3,
-    "inputHash": "0457ef30a7dcdddb077c2ace8375f5000a3b79a3b118054b888ec30aef52e0fc",
-    "sourceHash": "952580f9de8c90b4b30d41e9b7c1a3a57a8c9b0bcb40a220c5b53c06a6de689e",
-    "updatedAt": "2026-10-30T02:30:30.027Z"
+    "attempts": 4,
+    "inputHash": "89991ac40da19dba907eab91e9537a8d68b30db4eeb13c8c8d987decb30ea521",
+    "sourceHash": "c651f728974dfbb8a2bf421ef5070cfa8ae1f8728e08b8d8936b6eeb5d089d02",
+    "updatedAt": "2026-12-06T10:23:27.981Z"
   },
   "Q0169": {
     "status": "ready",
@@ -2368,7 +2368,7 @@
   "Q0339": {
     "status": "pending",
     "attempts": 0,
-    "inputHash": "7c97c3fb796963c782e1978e1bd14b3988441e9de47d26a01918bd4ffcadbfba",
+    "inputHash": "66f624c52f4be59d8c31657663a1995c614f3a45738867b245d57d8a31a6dfbf",
     "error": "No supported extracted source material is available yet.",
     "updatedAt": "2026-09-21T02:24:22.012Z"
   },
@@ -3872,10 +3872,10 @@
   },
   "Q0554": {
     "status": "ready",
-    "attempts": 1,
-    "inputHash": "2507767e17b21c4c6b93cb999380e13b2e288b27a1160a876b10349e0fb46aab",
-    "sourceHash": "b25815013fbf349004e241a268a6852c2943774afb2e9854de3bb50124ca7bec",
-    "updatedAt": "2026-11-26T11:03:30.081Z"
+    "attempts": 2,
+    "inputHash": "4ec13a8b65e3910ba985efe7911ce005fdc3f29d4fa29d6d10a658234e465fc2",
+    "sourceHash": "93c7269b45ab3d629b80ae017c07df0be8f6429909807187e0b1499cd1d5ab3e",
+    "updatedAt": "2026-12-06T10:24:58.480Z"
   },
   "Q0555": {
     "status": "pending",

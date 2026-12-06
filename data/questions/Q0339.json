@@ -9,17 +9,22 @@
     "ml",
     "evaluation"
   ],
-  "originalAnswer": "",
-  "links": [],
+  "originalAnswer": "- Answer: [What is a p-value and how is it interpreted?](https://outcomeschool.com/blog/p-value)",
+  "links": [
+    {
+      "title": "What is a p-value and how is it interpreted?",
+      "url": "https://outcomeschool.com/blog/p-value"
+    }
+  ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "67a7fed45a73ca23b338c03745f01b8aa18d0d21",
+    "commit": "b22fa713a95b46434cf0f78a30cdf1d8563dc0a4",
     "path": "README.md",
     "lineStart": 1146,
-    "lineEnd": 1146,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/67a7fed45a73ca23b338c03745f01b8aa18d0d21/README.md#L1146-L1146"
+    "lineEnd": 1147,
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/b22fa713a95b46434cf0f78a30cdf1d8563dc0a4/README.md#L1146-L1147"
   },
-  "contentHash": "c4835f3f4232e7fc4232343de0bd1d00046e68e182050e321247f000b001810c",
+  "contentHash": "2197880a74f035e7456251e75a3b8291dcfe8913c05b9ecc65a9365817c7703a",
   "id": "Q0339",
   "number": 339,
   "active": true

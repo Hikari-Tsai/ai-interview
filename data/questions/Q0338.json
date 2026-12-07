@@ -8,7 +8,7 @@
   "tags": [
     "ml"
   ],
-  "originalAnswer": "- Answer: [Feature Engineering in Machine Learning](https://outcomeschool.com/blog/feature-engineering) and [Regularization in Machine Learning: L1 vs L2](https://outcomeschool.com/blog/regularization-in-machine-learning)",
+  "originalAnswer": "- Answer: [Feature Engineering in Machine Learning](https://outcomeschool.com/blog/feature-engineering) and [Regularization in Machine Learning: L1 vs L2](https://outcomeschool.com/blog/regularization-in-machine-learning) and [How does SMOTE handle imbalanced datasets?](https://outcomeschool.com/blog/smote-for-imbalanced-datasets)",
   "links": [
     {
       "title": "Feature Engineering in Machine Learning",
@@ -17,17 +17,21 @@
     {
       "title": "Regularization in Machine Learning: L1 vs L2",
       "url": "https://outcomeschool.com/blog/regularization-in-machine-learning"
+    },
+    {
+      "title": "How does SMOTE handle imbalanced datasets?",
+      "url": "https://outcomeschool.com/blog/smote-for-imbalanced-datasets"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "b22fa713a95b46434cf0f78a30cdf1d8563dc0a4",
+    "commit": "dc6f4fd185a3c63f93e03198c82e1d2e358caae6",
     "path": "README.md",
     "lineStart": 1144,
     "lineEnd": 1145,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/b22fa713a95b46434cf0f78a30cdf1d8563dc0a4/README.md#L1144-L1145"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/dc6f4fd185a3c63f93e03198c82e1d2e358caae6/README.md#L1144-L1145"
   },
-  "contentHash": "e7f7475909e1fc8b281672bd45ddf6159d242491acf4bc248b251570a9395f75",
+  "contentHash": "9966b4cdf5f32c11cedbccb3381bdeff5af72a78a4871ce719427c9a37b526d6",
   "id": "Q0338",
   "number": 338,
   "active": true

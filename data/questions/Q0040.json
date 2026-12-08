@@ -7,7 +7,7 @@
     "rag",
     "production"
   ],
-  "originalAnswer": "- Answer: [How does Approximate Nearest Neighbor (ANN) search work?](https://outcomeschool.com/blog/how-does-approximate-nearest-neighbor-ann-search-work) and [How does a Vector Database work?](https://outcomeschool.com/blog/how-does-a-vector-database-work) and [How does HNSW work?](https://outcomeschool.com/blog/hierarchical-navigable-small-world-hnsw)",
+  "originalAnswer": "- Answer: [How does Approximate Nearest Neighbor (ANN) search work?](https://outcomeschool.com/blog/how-does-approximate-nearest-neighbor-ann-search-work) and [How does a Vector Database work?](https://outcomeschool.com/blog/how-does-a-vector-database-work) and [How does HNSW work?](https://outcomeschool.com/blog/hierarchical-navigable-small-world-hnsw) and [How does Product Quantization work?](https://outcomeschool.com/blog/product-quantization)",
   "links": [
     {
       "title": "How does Approximate Nearest Neighbor (ANN) search work?",
@@ -20,17 +20,21 @@
     {
       "title": "How does HNSW work?",
       "url": "https://outcomeschool.com/blog/hierarchical-navigable-small-world-hnsw"
+    },
+    {
+      "title": "How does Product Quantization work?",
+      "url": "https://outcomeschool.com/blog/product-quantization"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "dc6f4fd185a3c63f93e03198c82e1d2e358caae6",
+    "commit": "fb530e7c1588a6c7c1cd47512251e1d16740c838",
     "path": "README.md",
     "lineStart": 231,
     "lineEnd": 232,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/dc6f4fd185a3c63f93e03198c82e1d2e358caae6/README.md#L231-L232"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/fb530e7c1588a6c7c1cd47512251e1d16740c838/README.md#L231-L232"
   },
-  "contentHash": "91ddb90d416c7ad1ee6fb197682047b7d9c16b644e01a71114cffc4b060d6deb",
+  "contentHash": "f327056d9324fcff0caa7f740c20363147d7d1b97bcfe6f7e6cfcc9460df1486",
   "id": "Q0040",
   "number": 40,
   "active": true

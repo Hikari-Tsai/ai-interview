@@ -8,22 +8,26 @@
   "tags": [
     "inference"
   ],
-  "originalAnswer": "- Answer: [How does Model Quantization work?](https://outcomeschool.com/blog/how-does-model-quantization-work)",
+  "originalAnswer": "- Answer: [How does Model Quantization work?](https://outcomeschool.com/blog/how-does-model-quantization-work) and [How does Model Pruning work?](https://outcomeschool.com/blog/model-pruning)",
   "links": [
     {
       "title": "How does Model Quantization work?",
       "url": "https://outcomeschool.com/blog/how-does-model-quantization-work"
+    },
+    {
+      "title": "How does Model Pruning work?",
+      "url": "https://outcomeschool.com/blog/model-pruning"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "dc6f4fd185a3c63f93e03198c82e1d2e358caae6",
+    "commit": "fb530e7c1588a6c7c1cd47512251e1d16740c838",
     "path": "README.md",
     "lineStart": 1290,
     "lineEnd": 1291,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/dc6f4fd185a3c63f93e03198c82e1d2e358caae6/README.md#L1290-L1291"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/fb530e7c1588a6c7c1cd47512251e1d16740c838/README.md#L1290-L1291"
   },
-  "contentHash": "6e1a19fdadb3defac60b66350858a6e6c7f547705689f6d7586f30506ab3cc7f",
+  "contentHash": "7ed5c32699f0b7d61e6bf0efdb67f343f376d6dbaada9ead875375108273b7b9",
   "id": "Q0380",
   "number": 380,
   "active": true

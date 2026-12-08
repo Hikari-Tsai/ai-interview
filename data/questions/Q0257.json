@@ -8,22 +8,26 @@
   "tags": [
     "rag"
   ],
-  "originalAnswer": "- Answer: [How does a Vector Database work?](https://outcomeschool.com/blog/how-does-a-vector-database-work)",
+  "originalAnswer": "- Answer: [How does a Vector Database work?](https://outcomeschool.com/blog/how-does-a-vector-database-work) and [How does Product Quantization work?](https://outcomeschool.com/blog/product-quantization)",
   "links": [
     {
       "title": "How does a Vector Database work?",
       "url": "https://outcomeschool.com/blog/how-does-a-vector-database-work"
+    },
+    {
+      "title": "How does Product Quantization work?",
+      "url": "https://outcomeschool.com/blog/product-quantization"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "dc6f4fd185a3c63f93e03198c82e1d2e358caae6",
+    "commit": "fb530e7c1588a6c7c1cd47512251e1d16740c838",
     "path": "README.md",
     "lineStart": 829,
     "lineEnd": 830,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/dc6f4fd185a3c63f93e03198c82e1d2e358caae6/README.md#L829-L830"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/fb530e7c1588a6c7c1cd47512251e1d16740c838/README.md#L829-L830"
   },
-  "contentHash": "0b4e3372d9371959e2d59b659548a644911be374c6777cab0d366223cd8d3722",
+  "contentHash": "f464477cfb900de5b524a29f25c852f0161c4998588a5fadea43299e0335f0a0",
   "id": "Q0257",
   "number": 257,
   "active": true

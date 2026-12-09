@@ -8,22 +8,26 @@
   "tags": [
     "llm"
   ],
-  "originalAnswer": "- Answer: [DeepSeek-V4 Architecture Explained](https://outcomeschool.com/blog/decoding-deepseek-v4)",
+  "originalAnswer": "- Answer: [DeepSeek-V4 Architecture Explained](https://outcomeschool.com/blog/decoding-deepseek-v4) and [Multi-Token Prediction (MTP)](https://outcomeschool.com/blog/multi-token-prediction-mtp)",
   "links": [
     {
       "title": "DeepSeek-V4 Architecture Explained",
       "url": "https://outcomeschool.com/blog/decoding-deepseek-v4"
+    },
+    {
+      "title": "Multi-Token Prediction (MTP)",
+      "url": "https://outcomeschool.com/blog/multi-token-prediction-mtp"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "fb530e7c1588a6c7c1cd47512251e1d16740c838",
+    "commit": "00c7f5c44c93aa3831cb75763123f375adca538e",
     "path": "README.md",
     "lineStart": 863,
     "lineEnd": 864,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/fb530e7c1588a6c7c1cd47512251e1d16740c838/README.md#L863-L864"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/00c7f5c44c93aa3831cb75763123f375adca538e/README.md#L863-L864"
   },
-  "contentHash": "59bb857ab207e7c1e6f90b9fb4620c1273e002a8d464a8f9d12221e54a00aaac",
+  "contentHash": "a8c9fe1e546ec89c1bc360c42b8654bfa390142c2be3a42be0dbec596b16d698",
   "id": "Q0266",
   "number": 266,
   "active": true

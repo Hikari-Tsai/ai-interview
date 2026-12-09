@@ -8,17 +8,22 @@
   "tags": [
     "llm"
   ],
-  "originalAnswer": "",
-  "links": [],
+  "originalAnswer": "- Answer: [Multi-Token Prediction (MTP)](https://outcomeschool.com/blog/multi-token-prediction-mtp)",
+  "links": [
+    {
+      "title": "Multi-Token Prediction (MTP)",
+      "url": "https://outcomeschool.com/blog/multi-token-prediction-mtp"
+    }
+  ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "fb530e7c1588a6c7c1cd47512251e1d16740c838",
+    "commit": "00c7f5c44c93aa3831cb75763123f375adca538e",
     "path": "README.md",
     "lineStart": 943,
-    "lineEnd": 943,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/fb530e7c1588a6c7c1cd47512251e1d16740c838/README.md#L943-L943"
+    "lineEnd": 944,
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/00c7f5c44c93aa3831cb75763123f375adca538e/README.md#L943-L944"
   },
-  "contentHash": "b8811348de18d0ac938c8e5815ed9a41d818525983b789df99a1217f4d657bb3",
+  "contentHash": "fbad3330e86aaef5eece3d325373f28f4266d3d293006f1b694a0bba780fd94c",
   "id": "Q0287",
   "number": 287,
   "active": true

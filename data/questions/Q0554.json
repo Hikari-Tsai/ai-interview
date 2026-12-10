@@ -8,22 +8,26 @@
   "tags": [
     "multimodal"
   ],
-  "originalAnswer": "- Answer: [How does a voice agent handle accents and noisy environments?](https://outcomeschool.com/blog/accents-and-noise-in-voice-agents)",
+  "originalAnswer": "- Answer: [How does a voice agent handle accents and noisy environments?](https://outcomeschool.com/blog/accents-and-noise-in-voice-agents) and [How do you fine-tune an ASR model on a new domain or accent?](https://outcomeschool.com/blog/asr-fine-tuning)",
   "links": [
     {
       "title": "How does a voice agent handle accents and noisy environments?",
       "url": "https://outcomeschool.com/blog/accents-and-noise-in-voice-agents"
+    },
+    {
+      "title": "How do you fine-tune an ASR model on a new domain or accent?",
+      "url": "https://outcomeschool.com/blog/asr-fine-tuning"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "00c7f5c44c93aa3831cb75763123f375adca538e",
+    "commit": "66278c02275a6aba6bb096973cb6720e8250049e",
     "path": "README.md",
     "lineStart": 1927,
     "lineEnd": 1928,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/00c7f5c44c93aa3831cb75763123f375adca538e/README.md#L1927-L1928"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/66278c02275a6aba6bb096973cb6720e8250049e/README.md#L1927-L1928"
   },
-  "contentHash": "84bc483676dbed2fbfdd8ff54dba5bdd460bfce7c4bee56931fff9559777ff8d",
+  "contentHash": "7bd7f6e51b31f94c14776c362542d54c9d2eb97a9265fd6a200c29cfe3457fc4",
   "id": "Q0554",
   "number": 554,
   "active": true

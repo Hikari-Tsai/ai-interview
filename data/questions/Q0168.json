@@ -8,7 +8,7 @@
   "tags": [
     "llm"
   ],
-  "originalAnswer": "- Answer: [Self Attention in Transformers](https://outcomeschool.com/blog/self-attention-in-transformers) and [How does Sliding Window Attention work?](https://outcomeschool.com/blog/how-does-sliding-window-attention-work) and [How does Linear Attention work?](https://outcomeschool.com/blog/linear-attention)",
+  "originalAnswer": "- Answer: [Self Attention in Transformers](https://outcomeschool.com/blog/self-attention-in-transformers) and [How does Sliding Window Attention work?](https://outcomeschool.com/blog/how-does-sliding-window-attention-work) and [How does Linear Attention work?](https://outcomeschool.com/blog/linear-attention) and [How does Mamba work?](https://outcomeschool.com/blog/mamba)",
   "links": [
     {
       "title": "Self Attention in Transformers",
@@ -21,17 +21,21 @@
     {
       "title": "How does Linear Attention work?",
       "url": "https://outcomeschool.com/blog/linear-attention"
+    },
+    {
+      "title": "How does Mamba work?",
+      "url": "https://outcomeschool.com/blog/mamba"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "00c7f5c44c93aa3831cb75763123f375adca538e",
+    "commit": "66278c02275a6aba6bb096973cb6720e8250049e",
     "path": "README.md",
     "lineStart": 564,
     "lineEnd": 565,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/00c7f5c44c93aa3831cb75763123f375adca538e/README.md#L564-L565"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/66278c02275a6aba6bb096973cb6720e8250049e/README.md#L564-L565"
   },
-  "contentHash": "e5f3c81f47904225b5ff9c5cff566e0214d6ffccd06761b093a181600e3f0579",
+  "contentHash": "c0f207a64d04a59b9a365a1a6ccd7cbe759dfb6f130b1a30bfe37aee9dad1197",
   "id": "Q0168",
   "number": 168,
   "active": true

@@ -8,17 +8,22 @@
   "tags": [
     "finetuning"
   ],
-  "originalAnswer": "",
-  "links": [],
+  "originalAnswer": "- Answer: [How does Model Collapse work?](https://outcomeschool.com/blog/model-collapse)",
+  "links": [
+    {
+      "title": "How does Model Collapse work?",
+      "url": "https://outcomeschool.com/blog/model-collapse"
+    }
+  ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "66278c02275a6aba6bb096973cb6720e8250049e",
+    "commit": "613c8539c757b711db13e3f7f72404a7e45cbf1f",
     "path": "README.md",
     "lineStart": 879,
-    "lineEnd": 879,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/66278c02275a6aba6bb096973cb6720e8250049e/README.md#L879-L879"
+    "lineEnd": 880,
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/613c8539c757b711db13e3f7f72404a7e45cbf1f/README.md#L879-L880"
   },
-  "contentHash": "37498165f2f80c79ea6970c6ac5002bcccb5b7b20fb116b7d68caaa151a5b7e3",
+  "contentHash": "07953c43e7a2042454942c1fbbd2bbeb0b8aa6e60bb1768b6c0bb30008f640fa",
   "id": "Q0271",
   "number": 271,
   "active": true

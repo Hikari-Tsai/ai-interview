@@ -29,10 +29,10 @@
   },
   "Q0005": {
     "status": "ready",
-    "attempts": 5,
-    "inputHash": "a49043f5b9bffc1a4be655fd075fffc6cfb116ba3b121f3e19b1be0c63dd0e8e",
-    "sourceHash": "885924b2a1659c268dfcb471faa48d06235ced9c74ee6ea1288c5231ec357032",
-    "updatedAt": "2026-10-21T02:38:55.931Z"
+    "attempts": 6,
+    "inputHash": "dff521eb3938cd82622e885f8163b118685cc9215a0cc87b7ea470a55ce6c578",
+    "sourceHash": "33e966d34ca4b51262600b8ad4360a1e7bad6f693c0af33a590fc9e37540dddb",
+    "updatedAt": "2026-12-12T16:52:59.900Z"
   },
   "Q0006": {
     "status": "ready",
@@ -323,10 +323,10 @@
   },
   "Q0047": {
     "status": "ready",
-    "attempts": 4,
-    "inputHash": "92597b265ad7bf49b6885ecab1aee109fd87723b5199773493ed3d7fc1cb403a",
-    "sourceHash": "6cca326ac8daeabeef8cf7f2abbefa1a6511683220cb4a1f306e20bbbfc19c14",
-    "updatedAt": "2026-10-27T02:45:51.269Z"
+    "attempts": 5,
+    "inputHash": "3a3516840d96905debabd7a1544b4bb2d52f2fde2530eb013477f244927a9ae2",
+    "sourceHash": "132f4a941dbae718021fabb20f4d2a411c6795ea69d045c493ada14cf27e6ace",
+    "updatedAt": "2026-12-12T16:54:20.142Z"
   },
   "Q0048": {
     "status": "pending",
@@ -1890,11 +1890,11 @@
     "updatedAt": "2026-11-28T10:34:12.310Z"
   },
   "Q0271": {
-    "status": "pending",
-    "attempts": 0,
-    "inputHash": "a3549c0c1b4a8f88991fd3ea1841b3b12fae785947253a2cfd69800042839352",
-    "error": "No supported extracted source material is available yet.",
-    "updatedAt": "2026-09-21T02:24:21.999Z"
+    "status": "ready",
+    "attempts": 1,
+    "inputHash": "40b9af95c0c66c1aed12e8c90a13f05285e08489d7d23681c3a0e3b0aa5eb30b",
+    "sourceHash": "0a86999c076894058b258d12b0cd28e13c0e518aa15b5b9847e94aaea88e7960",
+    "updatedAt": "2026-12-12T16:55:47.464Z"
   },
   "Q0272": {
     "status": "pending",
@@ -2220,10 +2220,10 @@
   },
   "Q0318": {
     "status": "ready",
-    "attempts": 3,
-    "inputHash": "61c18c939e14c17b21999c32735d405cab88ccaa4b5560701fd13660d05ce193",
-    "sourceHash": "1b036622d7c1e3c4b535a53102b9646acff2d61f988bf7abd7ed187d8669c439",
-    "updatedAt": "2026-11-06T02:25:45.982Z"
+    "attempts": 4,
+    "inputHash": "928d387a85e1ddc5516eb606e294597af5cd8592d16f66cfc80f920ffd0969f6",
+    "sourceHash": "089bbff0c00271093b58a9f239df8b25a923cd0d5eb9a9b955aff60252b148b6",
+    "updatedAt": "2026-12-12T16:57:13.279Z"
   },
   "Q0319": {
     "status": "ready",

@@ -8,22 +8,26 @@
   "tags": [
     "finetuning"
   ],
-  "originalAnswer": "- Answer: [How does Model Collapse work?](https://outcomeschool.com/blog/model-collapse)",
+  "originalAnswer": "- Answer: [How does Model Collapse work?](https://outcomeschool.com/blog/model-collapse) and [How does Synthetic Data train LLMs?](https://outcomeschool.com/blog/synthetic-data-for-llms)",
   "links": [
     {
       "title": "How does Model Collapse work?",
       "url": "https://outcomeschool.com/blog/model-collapse"
+    },
+    {
+      "title": "How does Synthetic Data train LLMs?",
+      "url": "https://outcomeschool.com/blog/synthetic-data-for-llms"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "613c8539c757b711db13e3f7f72404a7e45cbf1f",
+    "commit": "4f8103ccc45f7e5f002ebc1e15531ca6f4da84bb",
     "path": "README.md",
     "lineStart": 879,
     "lineEnd": 880,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/613c8539c757b711db13e3f7f72404a7e45cbf1f/README.md#L879-L880"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/4f8103ccc45f7e5f002ebc1e15531ca6f4da84bb/README.md#L879-L880"
   },
-  "contentHash": "07953c43e7a2042454942c1fbbd2bbeb0b8aa6e60bb1768b6c0bb30008f640fa",
+  "contentHash": "9052e9bbce9f3f194322d4a69a1f4a6d6e1f476811cfabb3023508348dc58090",
   "id": "Q0271",
   "number": 271,
   "active": true

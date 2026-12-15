@@ -8,17 +8,22 @@
   "tags": [
     "multimodal"
   ],
-  "originalAnswer": "",
-  "links": [],
+  "originalAnswer": "- Answer: [What are Vision-Language-Action (VLA) Models and How Do They Work?](https://outcomeschool.com/blog/vision-language-action-model-vla)",
+  "links": [
+    {
+      "title": "What are Vision-Language-Action (VLA) Models and How Do They Work?",
+      "url": "https://outcomeschool.com/blog/vision-language-action-model-vla"
+    }
+  ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "4f8103ccc45f7e5f002ebc1e15531ca6f4da84bb",
+    "commit": "5133138502b158b07fa2aee0c7676ccfd3cbf7e2",
     "path": "README.md",
-    "lineStart": 1963,
-    "lineEnd": 1963,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/4f8103ccc45f7e5f002ebc1e15531ca6f4da84bb/README.md#L1963-L1963"
+    "lineStart": 1965,
+    "lineEnd": 1966,
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/5133138502b158b07fa2aee0c7676ccfd3cbf7e2/README.md#L1965-L1966"
   },
-  "contentHash": "6d34f5d18a424b39d6cdfea707a9757e525a6911df6d30c8d7144cacf0723073",
+  "contentHash": "501c9ef4a424dbd50f16838c53bbd9384eceac35cfc171fcc7d1db34d5322162",
   "id": "Q0564",
   "number": 564,
   "active": true

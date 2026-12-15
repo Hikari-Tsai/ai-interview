@@ -8,17 +8,22 @@
   "tags": [
     "safety"
   ],
-  "originalAnswer": "",
-  "links": [],
+  "originalAnswer": "- Answer: [How do we secure AI Agents? Tool Poisoning, Sandboxing, and Least Privilege Explained](https://outcomeschool.com/blog/ai-agent-security)",
+  "links": [
+    {
+      "title": "How do we secure AI Agents? Tool Poisoning, Sandboxing, and Least Privilege Explained",
+      "url": "https://outcomeschool.com/blog/ai-agent-security"
+    }
+  ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "4f8103ccc45f7e5f002ebc1e15531ca6f4da84bb",
+    "commit": "5133138502b158b07fa2aee0c7676ccfd3cbf7e2",
     "path": "README.md",
-    "lineStart": 593,
-    "lineEnd": 593,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/4f8103ccc45f7e5f002ebc1e15531ca6f4da84bb/README.md#L593-L593"
+    "lineStart": 594,
+    "lineEnd": 595,
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/5133138502b158b07fa2aee0c7676ccfd3cbf7e2/README.md#L594-L595"
   },
-  "contentHash": "7f7839704a5436c361ca0b9d515e96f01dd743a65f337c825b749c77c7343362",
+  "contentHash": "55911aed944a9b57953cc45d4b9f6d9024806caf8f8d78ba9e84306e7c46159e",
   "id": "Q0180",
   "number": 180,
   "active": true

@@ -6,7 +6,7 @@
   "tags": [
     "llm"
   ],
-  "originalAnswer": "- Answer: [Positional Embeddings in LLMs](https://outcomeschool.substack.com/p/positional-embeddings-in-llms) and [Math Behind RoPE (Rotary Position Embedding)](https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding)",
+  "originalAnswer": "- Answer: [Positional Embeddings in LLMs](https://outcomeschool.substack.com/p/positional-embeddings-in-llms), [Math Behind RoPE (Rotary Position Embedding)](https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding), and [What is Positional Encoding in Transformers? Sinusoidal, Learned, RoPE, and ALiBi Explained](https://outcomeschool.com/blog/positional-encoding-in-transformers)",
   "links": [
     {
       "title": "Positional Embeddings in LLMs",
@@ -15,17 +15,21 @@
     {
       "title": "Math Behind RoPE (Rotary Position Embedding)",
       "url": "https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding"
+    },
+    {
+      "title": "What is Positional Encoding in Transformers? Sinusoidal, Learned, RoPE, and ALiBi Explained",
+      "url": "https://outcomeschool.com/blog/positional-encoding-in-transformers"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "4f8103ccc45f7e5f002ebc1e15531ca6f4da84bb",
+    "commit": "5133138502b158b07fa2aee0c7676ccfd3cbf7e2",
     "path": "README.md",
     "lineStart": 135,
     "lineEnd": 136,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/4f8103ccc45f7e5f002ebc1e15531ca6f4da84bb/README.md#L135-L136"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/5133138502b158b07fa2aee0c7676ccfd3cbf7e2/README.md#L135-L136"
   },
-  "contentHash": "f03ec6bd528e3cefbaff0015120d987536be3dfb832a00cea653582f31618950",
+  "contentHash": "7651e814f909f0672be9a3ad1d0c87489c13b8ea106bf0594a04174c337d7c37",
   "id": "Q0007",
   "number": 7,
   "active": true

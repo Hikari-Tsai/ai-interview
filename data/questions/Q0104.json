@@ -9,17 +9,22 @@
   "tags": [
     "system-design"
   ],
-  "originalAnswer": "",
-  "links": [],
+  "originalAnswer": "- Answer: [How does Text-to-SQL work with LLMs?](https://outcomeschool.com/blog/text-to-sql)",
+  "links": [
+    {
+      "title": "How does Text-to-SQL work with LLMs?",
+      "url": "https://outcomeschool.com/blog/text-to-sql"
+    }
+  ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "4f8103ccc45f7e5f002ebc1e15531ca6f4da84bb",
+    "commit": "5133138502b158b07fa2aee0c7676ccfd3cbf7e2",
     "path": "README.md",
     "lineStart": 406,
-    "lineEnd": 407,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/4f8103ccc45f7e5f002ebc1e15531ca6f4da84bb/README.md#L406-L407"
+    "lineEnd": 408,
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/5133138502b158b07fa2aee0c7676ccfd3cbf7e2/README.md#L406-L408"
   },
-  "contentHash": "b9cac41783def7a7b9fa4e80be112c043d0e8289ff4bb72f3bc5bd7a9f97b773",
+  "contentHash": "bf2e9fff38c3dfb047dba07707cfb078104cdfa692ddfd3256389b9b994a3442",
   "id": "Q0104",
   "number": 104,
   "active": true

@@ -10,22 +10,26 @@
   "tags": [
     "llm"
   ],
-  "originalAnswer": "- Answer: [Math Behind RoPE (Rotary Position Embedding)](https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding)",
+  "originalAnswer": "- Answer: [Math Behind RoPE (Rotary Position Embedding)](https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding) and [How do LLMs extend their Context Window? Position Interpolation and YaRN Explained](https://outcomeschool.com/blog/context-window-extension)",
   "links": [
     {
       "title": "Math Behind RoPE (Rotary Position Embedding)",
       "url": "https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding"
+    },
+    {
+      "title": "How do LLMs extend their Context Window? Position Interpolation and YaRN Explained",
+      "url": "https://outcomeschool.com/blog/context-window-extension"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "4f8103ccc45f7e5f002ebc1e15531ca6f4da84bb",
+    "commit": "5133138502b158b07fa2aee0c7676ccfd3cbf7e2",
     "path": "README.md",
     "lineStart": 137,
     "lineEnd": 139,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/4f8103ccc45f7e5f002ebc1e15531ca6f4da84bb/README.md#L137-L139"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/5133138502b158b07fa2aee0c7676ccfd3cbf7e2/README.md#L137-L139"
   },
-  "contentHash": "5a50d58efd6aee5d1e72a1db71733b37584ea91eca242f429536292866c4f79a",
+  "contentHash": "a2e3410d856b16053064d7f2d129ca8d37288f568e267f8ed587bab4234991a5",
   "id": "Q0008",
   "number": 8,
   "active": true

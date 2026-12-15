@@ -9,22 +9,26 @@
     "safety",
     "agents"
   ],
-  "originalAnswer": "- Answer: [Prompt Injection in LLMs](https://outcomeschool.com/blog/prompt-injection-in-llms)",
+  "originalAnswer": "- Answer: [Prompt Injection in LLMs](https://outcomeschool.com/blog/prompt-injection-in-llms) and [How do we secure AI Agents? Tool Poisoning, Sandboxing, and Least Privilege Explained](https://outcomeschool.com/blog/ai-agent-security)",
   "links": [
     {
       "title": "Prompt Injection in LLMs",
       "url": "https://outcomeschool.com/blog/prompt-injection-in-llms"
+    },
+    {
+      "title": "How do we secure AI Agents? Tool Poisoning, Sandboxing, and Least Privilege Explained",
+      "url": "https://outcomeschool.com/blog/ai-agent-security"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "4f8103ccc45f7e5f002ebc1e15531ca6f4da84bb",
+    "commit": "5133138502b158b07fa2aee0c7676ccfd3cbf7e2",
     "path": "README.md",
     "lineStart": 348,
     "lineEnd": 350,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/4f8103ccc45f7e5f002ebc1e15531ca6f4da84bb/README.md#L348-L350"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/5133138502b158b07fa2aee0c7676ccfd3cbf7e2/README.md#L348-L350"
   },
-  "contentHash": "ac7962d6b2c4c1408dabaa89f9ede8925dc0be788370d20bfb5942886cbf4f9a",
+  "contentHash": "584a6bc779a15ba7619400525b3b163385443603c44d56a3116955965e7054e8",
   "id": "Q0083",
   "number": 83,
   "active": true

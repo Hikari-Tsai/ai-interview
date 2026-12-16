@@ -8,22 +8,26 @@
   "tags": [
     "rag"
   ],
-  "originalAnswer": "- Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk)",
+  "originalAnswer": "- Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk) and [RAG vs Fine-Tuning](https://outcomeschool.com/blog/rag-vs-fine-tuning)",
   "links": [
     {
       "title": "AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization",
       "url": "https://www.youtube.com/watch?v=lnfWvX66FUk"
+    },
+    {
+      "title": "RAG vs Fine-Tuning",
+      "url": "https://outcomeschool.com/blog/rag-vs-fine-tuning"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "5133138502b158b07fa2aee0c7676ccfd3cbf7e2",
+    "commit": "b66c25436adedc80de4dfa6cb6ff7c9f96137272",
     "path": "README.md",
-    "lineStart": 1791,
-    "lineEnd": 1792,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/5133138502b158b07fa2aee0c7676ccfd3cbf7e2/README.md#L1791-L1792"
+    "lineStart": 1792,
+    "lineEnd": 1793,
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/b66c25436adedc80de4dfa6cb6ff7c9f96137272/README.md#L1792-L1793"
   },
-  "contentHash": "281ec2ef59dbe98958e0873669a1a9ba6a8e0660ff44b0c083037d10fa25dcd1",
+  "contentHash": "f9ac81657f2b5a6c2d46c07bc88961cdb1d492b552ec4892811ed2cb82b70f1e",
   "id": "Q0517",
   "number": 517,
   "active": true

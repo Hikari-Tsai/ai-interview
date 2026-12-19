@@ -9,17 +9,22 @@
     "system-design",
     "production"
   ],
-  "originalAnswer": "",
-  "links": [],
+  "originalAnswer": "- Answer: [How to Deploy an LLM in Production?](https://outcomeschool.com/blog/llm-deployment-in-production)",
+  "links": [
+    {
+      "title": "How to Deploy an LLM in Production?",
+      "url": "https://outcomeschool.com/blog/llm-deployment-in-production"
+    }
+  ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "b66c25436adedc80de4dfa6cb6ff7c9f96137272",
+    "commit": "cfff35af70479bc58a6e5d5bdce0272305eebea8",
     "path": "README.md",
     "lineStart": 808,
-    "lineEnd": 808,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/b66c25436adedc80de4dfa6cb6ff7c9f96137272/README.md#L808-L808"
+    "lineEnd": 809,
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/cfff35af70479bc58a6e5d5bdce0272305eebea8/README.md#L808-L809"
   },
-  "contentHash": "7302f78d05c7efb63abd6260d77dd28d5d887231ee8c1c41e883902bbadb3b4e",
+  "contentHash": "376f3865ac4b73af30ae1af91b8e3330fd58e07fa67b95546e97e7d26f1d587d",
   "id": "Q0253",
   "number": 253,
   "active": true

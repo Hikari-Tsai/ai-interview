@@ -43,12 +43,12 @@
   },
   "Q0007": {
     "status": "failed",
-    "attempts": 46,
+    "attempts": 47,
     "inputHash": "f4933d179f24eaa26ea4ef8793b40543fc39301154166c7ff277569da7ded28f",
     "sourceHash": "784ae68658e21405dfe227c13f8e7dc35078b117f3e0a7cf13cc9f4e011bfd81",
-    "updatedAt": "2026-12-19T07:51:10.286Z",
+    "updatedAt": "2026-12-20T08:04:25.927Z",
     "error": "Article snapshot unavailable within fetch limit; retry next run.",
-    "nextRetryAt": "2026-12-20T07:51:10.286Z"
+    "nextRetryAt": "2026-12-21T08:04:25.927Z"
   },
   "Q0008": {
     "status": "ready",
@@ -311,10 +311,10 @@
   },
   "Q0045": {
     "status": "ready",
-    "attempts": 4,
-    "inputHash": "72f89b8776c6e2cd20e80874a47933642522f94453203f02eac62959f4530642",
-    "sourceHash": "9af0de27f5192f2315cbf34535f7f66cae23fd1215d177337819c49a3144b1d0",
-    "updatedAt": "2026-10-21T02:49:18.466Z"
+    "attempts": 5,
+    "inputHash": "27960ea1c6d48fcce2794fece169b03513454a71867891a1e3f6a420bbf8296d",
+    "sourceHash": "2a557b9e869044b8848c986c0777baa6aa9f4c4d569191ea88664c91907c2ce6",
+    "updatedAt": "2026-12-20T08:05:55.864Z"
   },
   "Q0046": {
     "status": "ready",
@@ -325,10 +325,10 @@
   },
   "Q0047": {
     "status": "ready",
-    "attempts": 5,
-    "inputHash": "3a3516840d96905debabd7a1544b4bb2d52f2fde2530eb013477f244927a9ae2",
-    "sourceHash": "132f4a941dbae718021fabb20f4d2a411c6795ea69d045c493ada14cf27e6ace",
-    "updatedAt": "2026-12-12T16:54:20.142Z"
+    "attempts": 6,
+    "inputHash": "01e813f70e47e5f7418910415d6c60ab0de57ad252a0961d619925fa8c3d7376",
+    "sourceHash": "daba0240879119dbf65e90cd2f15bd89f6080fe34a17e723607989bc49b62a9a",
+    "updatedAt": "2026-12-20T08:07:19.326Z"
   },
   "Q0048": {
     "status": "pending",
@@ -360,10 +360,10 @@
   },
   "Q0052": {
     "status": "ready",
-    "attempts": 4,
-    "inputHash": "5e80a6ed01f4f680389421c2600367473a86b87125ad288a7458fbe8706c4020",
-    "sourceHash": "9af0de27f5192f2315cbf34535f7f66cae23fd1215d177337819c49a3144b1d0",
-    "updatedAt": "2026-10-21T02:51:05.115Z"
+    "attempts": 5,
+    "inputHash": "9e65314b7bf86b74407b565dbfe2eaf647c2dfaec994d0b17b4480ccac7f2ec0",
+    "sourceHash": "2a557b9e869044b8848c986c0777baa6aa9f4c4d569191ea88664c91907c2ce6",
+    "updatedAt": "2026-12-20T08:08:46.274Z"
   },
   "Q0053": {
     "status": "pending",
@@ -829,10 +829,10 @@
   },
   "Q0119": {
     "status": "ready",
-    "attempts": 3,
-    "inputHash": "db560a1c4cc257cf4af9e113f99161d02218e7733d05e26ae0c99abce362e277",
-    "sourceHash": "9af0de27f5192f2315cbf34535f7f66cae23fd1215d177337819c49a3144b1d0",
-    "updatedAt": "2026-10-24T02:49:43.490Z"
+    "attempts": 4,
+    "inputHash": "23f514821ec9f70b41ab8139e0bc2d54f0cd43cf5b39c87c600884eb7875a1eb",
+    "sourceHash": "2a557b9e869044b8848c986c0777baa6aa9f4c4d569191ea88664c91907c2ce6",
+    "updatedAt": "2026-12-20T08:10:08.655Z"
   },
   "Q0120": {
     "status": "pending",
@@ -1193,10 +1193,10 @@
   },
   "Q0171": {
     "status": "ready",
-    "attempts": 3,
-    "inputHash": "b80174ebf662345d2ed0a80aced847c661df4ef514c21f7eee3508952f6e2700",
-    "sourceHash": "54e59d98d9fafce4e863d79e045390b481b747f33b68f8ad382600a6496e2a52",
-    "updatedAt": "2026-10-30T02:33:05.582Z"
+    "attempts": 4,
+    "inputHash": "7f185f8147c68b81c07b87984ecaa6bd42c36fa076d0699a06f3d738a48cde53",
+    "sourceHash": "f4906f7b9990ebedc8e587513c14cd03677ad51002905eaca86ad057ce4f1783",
+    "updatedAt": "2026-12-20T08:11:33.091Z"
   },
   "Q0172": {
     "status": "pending",
@@ -2222,10 +2222,10 @@
   },
   "Q0318": {
     "status": "ready",
-    "attempts": 4,
-    "inputHash": "928d387a85e1ddc5516eb606e294597af5cd8592d16f66cfc80f920ffd0969f6",
-    "sourceHash": "089bbff0c00271093b58a9f239df8b25a923cd0d5eb9a9b955aff60252b148b6",
-    "updatedAt": "2026-12-12T16:57:13.279Z"
+    "attempts": 5,
+    "inputHash": "4ab3223eb14020cb04cfdd1d61da30b5e773828af57019d837dc3b4f37a877db",
+    "sourceHash": "eaef2bd03c21d1fd56c1fba2ef90b389cfd27c959abd01072b2c9adda6eb2925",
+    "updatedAt": "2026-12-20T08:12:58.390Z"
   },
   "Q0319": {
     "status": "ready",

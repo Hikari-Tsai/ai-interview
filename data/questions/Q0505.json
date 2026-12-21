@@ -8,22 +8,26 @@
   "tags": [
     "rag"
   ],
-  "originalAnswer": "- Answer: [The Lost in the Middle Problem in LLMs](https://outcomeschool.com/blog/lost-in-the-middle-problem-in-llms)",
+  "originalAnswer": "- Answer: [The Lost in the Middle Problem in LLMs](https://outcomeschool.com/blog/lost-in-the-middle-problem-in-llms) and [RAG vs CAG](https://outcomeschool.com/blog/rag-vs-cag)",
   "links": [
     {
       "title": "The Lost in the Middle Problem in LLMs",
       "url": "https://outcomeschool.com/blog/lost-in-the-middle-problem-in-llms"
+    },
+    {
+      "title": "RAG vs CAG",
+      "url": "https://outcomeschool.com/blog/rag-vs-cag"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "cfff35af70479bc58a6e5d5bdce0272305eebea8",
+    "commit": "c643d7247d6655d3ea1d022e771f16963d596890",
     "path": "README.md",
     "lineStart": 1747,
     "lineEnd": 1748,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/cfff35af70479bc58a6e5d5bdce0272305eebea8/README.md#L1747-L1748"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/c643d7247d6655d3ea1d022e771f16963d596890/README.md#L1747-L1748"
   },
-  "contentHash": "e799040830eae5d7d6ca68f9ed16edde13a1b0d6f7a20b1751825418df1dacd8",
+  "contentHash": "415b1f5cbfa224037381d6709a8d31e28e6c1cbc5c34a2c7f0f634bc36440541",
   "id": "Q0505",
   "number": 505,
   "active": true

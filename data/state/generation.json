@@ -43,12 +43,12 @@
   },
   "Q0007": {
     "status": "failed",
-    "attempts": 48,
+    "attempts": 49,
     "inputHash": "f4933d179f24eaa26ea4ef8793b40543fc39301154166c7ff277569da7ded28f",
     "sourceHash": "784ae68658e21405dfe227c13f8e7dc35078b117f3e0a7cf13cc9f4e011bfd81",
-    "updatedAt": "2026-12-21T08:50:10.811Z",
+    "updatedAt": "2026-12-22T08:50:30.336Z",
     "error": "Article snapshot unavailable within fetch limit; retry next run.",
-    "nextRetryAt": "2026-12-22T08:50:10.812Z"
+    "nextRetryAt": "2026-12-23T08:50:30.336Z"
   },
   "Q0008": {
     "status": "ready",
@@ -1955,13 +1955,11 @@
     "updatedAt": "2026-11-02T02:34:14.583Z"
   },
   "Q0280": {
-    "status": "failed",
-    "attempts": 5,
+    "status": "ready",
+    "attempts": 6,
     "inputHash": "ed7dfbfc0f6cd13381185b69962a1d70dac0c20cdc48c270a55fa113dbe300fa",
-    "sourceHash": "b57c801a7f553367003200a04cc9486784f40f675ffb7e50bbd50dc1708b3abc",
-    "updatedAt": "2026-12-21T08:53:52.166Z",
-    "error": "Long-form length for zh-TW: 1693; expected 1700-2800.",
-    "nextRetryAt": "2026-12-22T00:53:52.166Z"
+    "sourceHash": "41dc9177dea51a181e7fbbb1f8fba653ca38b7903f9567640acd7dc17cd33fff",
+    "updatedAt": "2026-12-22T08:52:18.235Z"
   },
   "Q0281": {
     "status": "pending",

@@ -8,7 +8,7 @@
   "tags": [
     "inference"
   ],
-  "originalAnswer": "- Answer: [How does Model Quantization work?](https://outcomeschool.com/blog/how-does-model-quantization-work) and [What is KV Cache in LLMs?](https://outcomeschool.com/blog/kv-cache-in-llms) and [How does an LLM use GPU memory?](https://outcomeschool.com/blog/llm-gpu-memory)",
+  "originalAnswer": "- Answer: [How does Model Quantization work?](https://outcomeschool.com/blog/how-does-model-quantization-work) and [What is KV Cache in LLMs?](https://outcomeschool.com/blog/kv-cache-in-llms) and [How does an LLM use GPU memory?](https://outcomeschool.com/blog/llm-gpu-memory) and [How Much GPU Memory Does a 70B Model Need?](https://outcomeschool.com/blog/gpu-memory-for-70b-model)",
   "links": [
     {
       "title": "How does Model Quantization work?",
@@ -21,17 +21,21 @@
     {
       "title": "How does an LLM use GPU memory?",
       "url": "https://outcomeschool.com/blog/llm-gpu-memory"
+    },
+    {
+      "title": "How Much GPU Memory Does a 70B Model Need?",
+      "url": "https://outcomeschool.com/blog/gpu-memory-for-70b-model"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "c643d7247d6655d3ea1d022e771f16963d596890",
+    "commit": "42ce4580655e95402f2026d52cf7496eb7e2216a",
     "path": "README.md",
     "lineStart": 1256,
     "lineEnd": 1257,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/c643d7247d6655d3ea1d022e771f16963d596890/README.md#L1256-L1257"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/42ce4580655e95402f2026d52cf7496eb7e2216a/README.md#L1256-L1257"
   },
-  "contentHash": "6fb1eabd3595def1f19492e8b798c649e2939303e8bb2b0350b736d41e0cb4a1",
+  "contentHash": "b0315c31d66510610004b61f7e649ac07f1b880265ce89728ba3dbe1dcb91ee9",
   "id": "Q0368",
   "number": 368,
   "active": true

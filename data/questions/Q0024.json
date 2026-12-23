@@ -8,7 +8,7 @@
   "tags": [
     "inference"
   ],
-  "originalAnswer": "- Answer: [What is KV Cache in LLMs?](https://outcomeschool.com/blog/kv-cache-in-llms) and [Paged Attention in LLMs](https://outcomeschool.com/blog/paged-attention-in-llms) and [How does an LLM use GPU memory?](https://outcomeschool.com/blog/llm-gpu-memory)",
+  "originalAnswer": "- Answer: [What is KV Cache in LLMs?](https://outcomeschool.com/blog/kv-cache-in-llms) and [Paged Attention in LLMs](https://outcomeschool.com/blog/paged-attention-in-llms) and [How does an LLM use GPU memory?](https://outcomeschool.com/blog/llm-gpu-memory) and [How Much GPU Memory Does a 70B Model Need?](https://outcomeschool.com/blog/gpu-memory-for-70b-model)",
   "links": [
     {
       "title": "What is KV Cache in LLMs?",
@@ -21,17 +21,21 @@
     {
       "title": "How does an LLM use GPU memory?",
       "url": "https://outcomeschool.com/blog/llm-gpu-memory"
+    },
+    {
+      "title": "How Much GPU Memory Does a 70B Model Need?",
+      "url": "https://outcomeschool.com/blog/gpu-memory-for-70b-model"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "c643d7247d6655d3ea1d022e771f16963d596890",
+    "commit": "42ce4580655e95402f2026d52cf7496eb7e2216a",
     "path": "README.md",
     "lineStart": 187,
     "lineEnd": 189,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/c643d7247d6655d3ea1d022e771f16963d596890/README.md#L187-L189"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/42ce4580655e95402f2026d52cf7496eb7e2216a/README.md#L187-L189"
   },
-  "contentHash": "b69796954c82d76e5ecd16ea211df6c17b4b5a66e91bdb4116a737353a2e3d80",
+  "contentHash": "18ccd27fa22f0ad896466b8ea715ab7bede65d22b3b231cd7fe8302b3d910219",
   "id": "Q0024",
   "number": 24,
   "active": true

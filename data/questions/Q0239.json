@@ -8,7 +8,7 @@
   "tags": [
     "inference"
   ],
-  "originalAnswer": "- Answer: [What is KV Cache in LLMs?](https://outcomeschool.com/blog/kv-cache-in-llms) and [KV Cache Compression](https://outcomeschool.com/blog/kv-cache-compression)",
+  "originalAnswer": "- Answer: [What is KV Cache in LLMs?](https://outcomeschool.com/blog/kv-cache-in-llms) and [KV Cache Compression](https://outcomeschool.com/blog/kv-cache-compression) and [How Much GPU Memory Does a 70B Model Need?](https://outcomeschool.com/blog/gpu-memory-for-70b-model)",
   "links": [
     {
       "title": "What is KV Cache in LLMs?",
@@ -17,17 +17,21 @@
     {
       "title": "KV Cache Compression",
       "url": "https://outcomeschool.com/blog/kv-cache-compression"
+    },
+    {
+      "title": "How Much GPU Memory Does a 70B Model Need?",
+      "url": "https://outcomeschool.com/blog/gpu-memory-for-70b-model"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "c643d7247d6655d3ea1d022e771f16963d596890",
+    "commit": "42ce4580655e95402f2026d52cf7496eb7e2216a",
     "path": "README.md",
     "lineStart": 752,
     "lineEnd": 753,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/c643d7247d6655d3ea1d022e771f16963d596890/README.md#L752-L753"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/42ce4580655e95402f2026d52cf7496eb7e2216a/README.md#L752-L753"
   },
-  "contentHash": "ae3590003cb744202c7adf942cd42c5144a56b4843b402412b4889247352e0c9",
+  "contentHash": "24e276df3a81f0fe24fc24aed79643e92340af08e4ce14b6335c2ea5c7b14809",
   "id": "Q0239",
   "number": 239,
   "active": true

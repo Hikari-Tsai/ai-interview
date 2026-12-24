@@ -2,8 +2,8 @@
   "url": "https://outcomeschool.com/blog/quantized-low-rank-adaptation-qlora",
   "title": "How does QLoRA fine-tune on one GPU?",
   "status": "ok",
-  "contentHash": "c7d52d96687096e70002899041fb17660513fb08c3f963104bc134cbda880e7f",
-  "checkedAt": "2026-12-17T08:23:49.004Z",
-  "etag": "W/\"0a4c6b5655b6b0832b9d7177555e0648\"",
-  "lastModified": "Thu, 17 Dec 2026 08:23:49 GMT"
+  "contentHash": "c5d1f157ffd6dad704d1db1392248f3777655f421dcff1a43221238afb78a6f8",
+  "checkedAt": "2026-12-24T08:47:56.028Z",
+  "etag": "W/\"19547c9fc2f3e2808c61629a1b5d2b4f\"",
+  "lastModified": "Thu, 24 Dec 2026 06:04:51 GMT"
 }

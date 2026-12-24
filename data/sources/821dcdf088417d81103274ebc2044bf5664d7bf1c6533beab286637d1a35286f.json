@@ -2,8 +2,8 @@
   "url": "https://outcomeschool.com/blog/causal-masking-in-attention",
   "title": "What is Causal Masking in Attention and Why Do LLMs Need It?",
   "status": "ok",
-  "contentHash": "cbec99f5d75350c03a8fb99090dcb79cbea994c00da5f41bd99f2ec73e29c23b",
-  "checkedAt": "2026-12-17T08:23:49.436Z",
-  "etag": "W/\"50f484cc16ae6b80469fe66231a0e9c1\"",
-  "lastModified": "Thu, 17 Dec 2026 04:56:43 GMT"
+  "contentHash": "0a429e7dba7959047ad95c74d070533fac0fceec9fe1c418ea7d1cf0f21dfbaa",
+  "checkedAt": "2026-12-24T08:47:56.400Z",
+  "etag": "W/\"1646f9fa5eaccb1358828629ce5643d6\"",
+  "lastModified": "Thu, 24 Dec 2026 08:47:56 GMT"
 }

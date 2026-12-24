@@ -8,22 +8,26 @@
   "tags": [
     "inference"
   ],
-  "originalAnswer": "- Answer: [How does Model Quantization work?](https://outcomeschool.com/blog/how-does-model-quantization-work)",
+  "originalAnswer": "- Answer: [How does Model Quantization work?](https://outcomeschool.com/blog/how-does-model-quantization-work) and [Q4 vs Q5 vs Q8: Which Quantization Should You Use?](https://outcomeschool.com/blog/q4-vs-q5-vs-q8-quantization)",
   "links": [
     {
       "title": "How does Model Quantization work?",
       "url": "https://outcomeschool.com/blog/how-does-model-quantization-work"
+    },
+    {
+      "title": "Q4 vs Q5 vs Q8: Which Quantization Should You Use?",
+      "url": "https://outcomeschool.com/blog/q4-vs-q5-vs-q8-quantization"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "42ce4580655e95402f2026d52cf7496eb7e2216a",
+    "commit": "053bd513f6cea9568363a66043a4cfe84edc4e18",
     "path": "README.md",
     "lineStart": 793,
     "lineEnd": 794,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/42ce4580655e95402f2026d52cf7496eb7e2216a/README.md#L793-L794"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/053bd513f6cea9568363a66043a4cfe84edc4e18/README.md#L793-L794"
   },
-  "contentHash": "e1749e93750544bc7b81fe12b42170ded55a7e752df9ae05e32e8c2da8bd7025",
+  "contentHash": "7f40e8bdeb1b8400dde4eb352db051cc205648492279b549aeffcbfb334842ff",
   "id": "Q0250",
   "number": 250,
   "active": true

@@ -2,8 +2,8 @@
   "url": "https://outcomeschool.com/blog/scaling-dot-product-attention",
   "title": "Why Do We Scale Attention by √dₖ? The Math Behind the Scaling Factor",
   "status": "ok",
-  "contentHash": "852712c40da09fc292fe68ca6c02065ad0908c7cb71ede004940ce5afef5ed16",
-  "checkedAt": "2026-12-20T08:04:22.802Z",
-  "etag": "W/\"d547efcf4043b713f9304b021682fdf3\"",
-  "lastModified": "Sun, 20 Dec 2026 05:39:58 GMT"
+  "contentHash": "03bcb7a5017a7be52d41377df95a2315e2e53f762193682771820ab192ef9507",
+  "checkedAt": "2026-12-25T08:57:58.973Z",
+  "etag": "W/\"28858756a90aecbcf7f1a40dc53d82f1\"",
+  "lastModified": "Fri, 25 Dec 2026 08:57:59 GMT"
 }

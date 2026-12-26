@@ -1,7 +1,7 @@
 {
   "questionId": "Q0440",
   "inputHash": "46f37519306d6f0b1aface328626aae23f15c8f4c0744464124ac54f2a4dcdb6",
-  "status": "ready",
+  "status": "stale",
   "generatedAt": "2026-12-19T08:02:47.798Z",
   "model": "gpt-6.1-sol",
   "promptVersion": "grounded-longform-v2",

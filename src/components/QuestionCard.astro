@@ -7,6 +7,7 @@ import site from '../config/site.json';
 import {pathFor} from '../lib/i18n';
 import Sources from './Sources.astro';
 import Contribute from './Contribute.astro';
+import LlmNotice from './LlmNotice.astro';
 import CommunityCredit from './CommunityCredit.astro';
 import {renderCommunityMarkdown} from '../lib/community';
 import {renderAnswerText,renderQuestionTitle} from '../lib/prose';
@@ -14,8 +15,12 @@ import 'katex/dist/katex.min.css';
 const {card,t,locale}=Astro.props as {card:Card;t:Messages;locale:Locale};
 const answer=card.answer?.status==='ready'?card.answer.locales[locale]:undefined;
 const community=card.community?.[locale];
+const llmOnly=!!answer&&!community&&card.llmOnly;
 const answerDate=community?.updatedAt??card.aiGeneratedAt??card.answer?.generatedAt;
-const steps=['principle','tradeoff','implementation','production'] as const;
+const steps=(['summary','principle','tradeoff','implementation','production'] as const).flatMap((key,i)=>{
+ const text=answer?.[key];
+ return text?[{key,text,number:String(i).padStart(2,'0')}]:[];
+});
 const title=answer?.title||card.original;
 const publicSite=Astro.site&&!['localhost','127.0.0.1','[::1]'].includes(Astro.site.hostname);
 const shareUrl=publicSite?new URL(pathFor(locale,card.id),Astro.site).href:new URL(`${locale}/questions/${card.id}/`,site.websiteUrl).href;
@@ -39,14 +44,16 @@ const shareUrl=publicSite?new URL(pathFor(locale,card.id),Astro.site).href:new U
  </div>
  <div id="hint-panel" class="hint-panel" hidden>
   <div class="hint-title"><Icon name="bulb" size={18}/><h3>{t.hint}</h3></div>
+  {llmOnly&&<LlmNotice t={t}/>}
   {answer ? <><p class="hint-intent">{answer.intent}</p><ol>{answer.hint.map(item=><li>{item}</li>)}</ol></> : <p>{t.pendingHint}</p>}
  </div>
  <div id="answer-panel" hidden>
   {answer ? <div class="answer-body">
-   <div class="answer-intro"><p>{community?t.communityAnswer:t.answerTitle}</p><span>{community?t.communityUpdated:t.generated}<time datetime={answerDate}>{new Intl.DateTimeFormat(locale,{year:"numeric",month:"short",day:"numeric"}).format(new Date(answerDate!))}</time></span></div>
+   {llmOnly&&<LlmNotice t={t}/>}
+   <div class="answer-intro"><p>{community?t.communityAnswer:t.answerTitle}</p><span>{community?t.communityUpdated:llmOnly?t.generatedLlmOnly:t.generated}<time datetime={answerDate}>{new Intl.DateTimeFormat(locale,{year:"numeric",month:"short",day:"numeric"}).format(new Date(answerDate!))}</time></span></div>
    {community&&<CommunityCredit answer={community} locale={locale}/>}
-   <div class="answer-roadmap">{steps.map((step,i)=><a href={`#${step}`}><span>{String(i+1).padStart(2,'0')}</span>{t[step].split(' · ')[0]}</a>)}</div>
-   {steps.map((step,i)=><section id={step} class="answer-section"><span class="step-number">{String(i+1).padStart(2,'0')}</span><div><h3>{t[step]}</h3><div class={community?'community-prose':'answer-prose'} set:html={community?renderCommunityMarkdown(answer[step]):renderAnswerText(answer[step])}/></div></section>)}
+   <div class:list={['answer-roadmap',{'has-summary':answer.summary}]}>{steps.map(({key,number})=><a href={`#${key}`}><span>{number}</span>{t[key].split(' · ')[0]}</a>)}</div>
+   {steps.map(({key,text,number})=><section id={key} class="answer-section"><span class="step-number">{number}</span><div><h3>{t[key]}</h3><div class={community?'community-prose':'answer-prose'} set:html={community?renderCommunityMarkdown(text):renderAnswerText(text)}/></div></section>)}
    {community?.advanced&&<details class="community-advanced"><summary>{t.communityAdvanced}</summary><div class="community-prose" set:html={renderCommunityMarkdown(community.advanced)}/></details>}
    {answer.supplementNote&&<p class="supplement-note"><strong>{t.supplement}</strong>{answer.supplementNote}</p>}
   </div> : <div class="pending-answer"><Icon name="book" size={28}/><h3>{t.pendingTitle}</h3><p>{t.pendingDescription}</p></div>}

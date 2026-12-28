@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseReadme, reconcile, hash } from '../scripts/lib/pipeline.ts';
 import { safeSourceUrl, sourceDue, fetchArticle } from '../scripts/lib/sources.ts';
-import { answerInputHash,answerContentHash, validateAnswer, shouldGenerate, boundSources } from '../scripts/lib/answers.ts';
+import {isLlmOnly} from '../src/lib/provenance.ts';
+import { answerInputHash,answerContentHash, validateAnswer, shouldGenerate, boundSources, PROMPT_VERSION } from '../scripts/lib/answers.ts';
 const context = {repo:'https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise', commit:'a'.repeat(40), path:'README.md'};
 const md = `## Common Questions Asked Across Companies
 ### LLM Internals and Architecture
@@ -78,68 +79,77 @@ test('source fetch refuses an off-allowlist redirect before following it',async(
  globalThis.fetch=async(input)=>{calls.push(String(input));return new Response(null,{status:302,headers:{location:'http://127.0.0.1/private'}});};
  try {const record=await fetchArticle('https://outcomeschool.com/blog/test-security');assert.equal(record.status,'failed');assert.match(record.error??'',/allowlist/);assert.deepEqual(calls,['https://outcomeschool.com/blog/test-security']);assert.equal('text' in record,false);} finally {globalThis.fetch=originalFetch;}
 });
-for(const model of ['test-local-model','gpt-6-astra','gpt-6.1-sol']) test(`generator validates ${model} requests, retries rejected output, and skips unchanged work`,async()=>{
+test('generator validates Claude requests, retries rejected output, and skips unchanged work',async()=>{
+ const model='claude-opus-5-6';
  const {mkdtemp,mkdir,writeFile,readFile,rm}=await import('node:fs/promises');
  const {tmpdir}=await import('node:os');const {join,resolve}=await import('node:path');
  const {createServer}=await import('node:http');const {execFile}=await import('node:child_process');const {promisify}=await import('node:util');
  const dir=await mkdtemp(join(tmpdir(),'recall-pipeline-'));
- const q={...reconcile([],parseReadme(md,context))[0],id:'Q0002',number:2};let calls=0,valid=false,finishReason='stop',refusal:string|null=null;let contentOverride:string|null|undefined;const requests:any[]=[];
- const text={title:'Title',intent:'Intent',hint:['Hint'],principle:'Principle',tradeoff:'Tradeoff',implementation:'Implementation',production:'Production',supplementNote:'Additional advice is distinguished from source explanation.'};
+ const q={...reconcile([],parseReadme(md,context))[0],id:'Q0002',number:2};let calls=0,valid=false,finishReason='end_turn';let contentOverride:string|undefined;const requests:any[]=[];
+ const text={title:'Title',intent:'Intent',hint:['Hint'],summary:'Summary',principle:'Principle',tradeoff:'Tradeoff',implementation:'Implementation',production:'Production',supplementNote:'Additional advice is distinguished from source explanation.'};
  const longText=(body:string)=>({...text,principle:body,tradeoff:body,implementation:body,production:body});
- const contentLocales={en:longText('Engineering example explains the mechanism with explicit assumptions and checks. '.repeat(20)),'zh-TW':longText('這是測試用的原理說明與工程檢查。'.repeat(30)),ja:longText('仕組みと前提条件を説明し、運用時に確認します。'.repeat(25))};
- const server=createServer((req,res)=>{let body='';req.on('data',c=>body+=c);req.on('end',()=>{calls++;const input=JSON.parse(body);requests.push(input);assert.match(input.messages[1].content,/source-grounded|grounded/);res.setHeader('content-type','application/json');res.end(JSON.stringify({choices:[{finish_reason:finishReason,message:{refusal,content:contentOverride!==undefined?contentOverride:JSON.stringify({sourceUrls:[valid?q.links[0].url:'https://invented.test'],locales:contentLocales})}}]}));});});
+ const contentLocales={en:longText('Engineering example explains the mechanism with explicit assumptions and checks. '.repeat(30)),'zh-TW':longText('這是測試用的原理說明與工程檢查。'.repeat(45)),ja:longText('仕組みと前提条件を説明し、運用時に確認します。'.repeat(35))};
+ const server=createServer((req,res)=>{let body='';req.on('data',c=>body+=c);req.on('end',()=>{calls++;const input=JSON.parse(body);requests.push({...input,path:req.url,authorization:req.headers.authorization});
+  const text=contentOverride??JSON.stringify({sourceUrls:[valid?q.links[0].url:'https://invented.test'],locales:contentLocales});
+  const events=[{type:'message_start',message:{id:'msg_test',type:'message',role:'assistant',model,content:[],stop_reason:null,stop_sequence:null,usage:{input_tokens:1,output_tokens:1}}},{type:'content_block_start',index:0,content_block:{type:'text',text:''}},{type:'content_block_delta',index:0,delta:{type:'text_delta',text}},{type:'content_block_stop',index:0},{type:'message_delta',delta:{stop_reason:finishReason,stop_sequence:null},usage:{output_tokens:1}},{type:'message_stop'}];
+  res.setHeader('content-type','text/event-stream');res.end(events.map(e=>`event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join(''));});});
  await new Promise<void>(r=>server.listen(0,'127.0.0.1',r));
  const port=(server.address() as any).port;
  try {
   for(const d of ['data/questions','data/sources','.private/sources'])await mkdir(join(dir,d),{recursive:true});
   await writeFile(join(dir,'data/questions/Q0002.json'),JSON.stringify(q));
-  const noSource={...q,id:'Q0001',number:1,links:[],originalAnswer:''};
+  const noSource={...q,id:'Q0001',number:1,links:[{title:'Not fetched yet',url:'https://outcomeschool.com/blog/not-fetched'}],originalAnswer:''};
   await writeFile(join(dir,'data/questions/Q0001.json'),JSON.stringify(noSource));
   const contentHash=hash('Grounded article text.');const url=q.links[0].url;
   await writeFile(join(dir,`data/sources/${hash(url)}.json`),JSON.stringify({url,title:'Article',status:'ok',checkedAt:new Date().toISOString(),contentHash}));
   await writeFile(join(dir,`.private/sources/${hash(url)}.json`),JSON.stringify({url,contentHash,text:'Grounded article text.'}));
-  const run=(args:string[]=[],env:Record<string,string>={})=>promisify(execFile)(process.execPath,[resolve('node_modules/tsx/dist/cli.mjs'),resolve('scripts/generate.ts'),...args],{cwd:dir,env:{...process.env,GENERATION_LIMIT:'1',LLM_API_KEY:'test-local-key',LLM_MODEL:model,LLM_MAX_TOKENS:'7000',LLM_BASE_URL:`http://127.0.0.1:${port}/v1`,...env}});
+  const run=(args:string[]=[],env:Record<string,string>={})=>promisify(execFile)(process.execPath,[resolve('node_modules/tsx/dist/cli.mjs'),resolve('scripts/generate.ts'),...args],{cwd:dir,env:{...process.env,GENERATION_LIMIT:'1',ANTHROPIC_API_KEY:'test-local-key',CLAUDE_MODEL:model,CLAUDE_MAX_TOKENS:'7000',ANTHROPIC_BASE_URL:`http://127.0.0.1:${port}`,...env}});
   await run();const failed=JSON.parse(await readFile(join(dir,'data/state/generation.json'),'utf8'));assert.equal(failed.Q0002.status,'failed');assert.match(failed.Q0002.error,/source/i);
+  assert.equal(requests[0].path,'/v1/messages');assert.equal(requests[0].authorization,'Bearer test-local-key');assert.match(requests[0].messages[0].content,/grounded/);
   assert.equal(requests[0].model,model);
-  assert.deepEqual(requests[0].response_format,{type:'json_object'});
-  if(model!=='test-local-model'){
-   assert.equal('temperature' in requests[0],false,'GPT-6 reasoning models reject temperature');
-   assert.equal('max_tokens' in requests[0],false,'GPT-6 reasoning models use completion token budget');
-   assert.equal(requests[0].max_completion_tokens,7000);
-   assert.equal(requests[0].reasoning_effort,'low');
-  }else{
-   assert.equal(requests[0].max_tokens,7000);
-   assert.equal(requests[0].temperature,0.2);
-   assert.equal('reasoning_effort' in requests[0],false);
-  }
+  assert.equal(requests[0].stream,true);assert.equal(requests[0].max_tokens,7000);
+  assert.equal(requests[0].output_config.effort,'high');assert.equal(requests[0].output_config.format.type,'json_schema');
+  for(const removed of ['temperature','thinking'])assert.equal(removed in requests[0],false,`${removed} is rejected or unnecessary on current Claude models`);
   await assert.rejects(readFile(join(dir,'data/answers/Q0002.json')));
   valid=true;await run(['--force']);assert.equal(JSON.parse(await readFile(join(dir,'data/state/generation.json'),'utf8')).Q0002.status,'ready','canonical source links must be supplied from the question record');const saved=JSON.parse(await readFile(join(dir,'data/answers/Q0002.json'),'utf8'));assert.equal(saved.status,'ready');assert.equal(saved.locales.ja.title,'Title');assert.ok(saved.sourceUrls.includes(q.source.url));assert.ok(saved.sourceUrls.includes(q.source.repo));
   await run();assert.equal(calls,2,'unchanged valid answers must not spend another model request');
+  assert.match(requests[0].messages[0].content,/MATHEMATICS REVIEW/);assert.equal(saved.locales.en.summary,'Summary');
+  await run([],{CLAUDE_MODEL:'claude-sonnet-5-6'});assert.equal(calls,2);
+  assert.equal(JSON.parse(await readFile(join(dir,'data/answers/Q0002.json'),'utf8')).status,'ready','switching models must not take published answers offline');
   const baseline=JSON.parse(await readFile(join(dir,'data/state/generation.json'),'utf8')).Q0002.sourceHash;
   await writeFile(join(dir,'data/answers/Q0002.json'),JSON.stringify({...saved,model:'codex-source-reviewed',promptVersion:'seed-v1',inputHash:answerContentHash(q)}));
   const nextHash=hash('Changed article text.');
   await writeFile(join(dir,`data/sources/${hash(url)}.json`),JSON.stringify({url,title:'Article',status:'ok',checkedAt:new Date().toISOString(),contentHash:nextHash}));
   await writeFile(join(dir,`.private/sources/${hash(url)}.json`),JSON.stringify({url,contentHash:nextHash,text:'Changed article text.'}));
   for(let i=0;i<2;i++){
-   await run([],{LLM_API_KEY:'',OPENAI_API_KEY:''});
+   await run([],{ANTHROPIC_API_KEY:''});
    const job=JSON.parse(await readFile(join(dir,'data/state/generation.json'),'utf8')).Q0002;
    assert.equal(job.status,'pending');assert.equal(job.sourceHash,baseline,'missing credentials must preserve last successful source baseline');
    assert.equal(JSON.parse(await readFile(join(dir,'data/answers/Q0002.json'),'utf8')).status,'stale');
   }
+  const seeded=await readFile(join(dir,'data/answers/Q0002.json'),'utf8');
+  const video='https://www.youtube.com/watch?v=test';
+  await writeFile(join(dir,`data/sources/${hash(video)}.json`),JSON.stringify({url:video,title:'Video',status:'unsupported',checkedAt:new Date().toISOString()}));
+  for(const [id,number,links] of [['Q0003',3,[]],['Q0004',4,[{title:'Video',url:video}]]] as const)await writeFile(join(dir,`data/questions/${id}.json`),JSON.stringify({...q,id,number,links,originalAnswer:''}));
+  contentOverride=JSON.stringify({sourceUrls:[],locales:contentLocales});await run([],{GENERATION_IDS:'Q0003,Q0004',GENERATION_LIMIT:'2'});contentOverride=undefined;
+  assert.match(requests.at(-1).messages[0].content,/No reference article is available/);assert.doesNotMatch(requests[0].messages[0].content,/No reference article is available/);
+  for(const id of ['Q0003','Q0004']){const only=JSON.parse(await readFile(join(dir,`data/answers/${id}.json`),'utf8'));assert.equal(only.status,'ready');assert.equal(isLlmOnly(only,q),true);await rm(join(dir,`data/questions/${id}.json`));}
+  assert.equal(isLlmOnly(saved,q),false);assert.equal(await readFile(join(dir,'data/answers/Q0002.json'),'utf8'),seeded);
+  await assert.rejects(readFile(join(dir,'data/answers/Q0001.json')),'unfetched articles must wait instead of becoming LLM-only');calls-=2;
   valid=false;await run();
   const retryFailure=JSON.parse(await readFile(join(dir,'data/state/generation.json'),'utf8')).Q0002;
   assert.equal(retryFailure.status,'failed');assert.equal(retryFailure.sourceHash,baseline,'provider failures must retain the last successful source baseline');
   valid=true;await run(['--force']);assert.equal(calls,4,'stale seed must retry once credentials return');
   const lastGood=JSON.parse(await readFile(join(dir,'data/answers/Q0002.json'),'utf8'));
-  for(const [reason,declined,body,error] of [
-   ['length',null,undefined,/token|truncat/i],
-   ['stop','Declined',undefined,/refus/i],
-   ['content_filter',null,undefined,/finish|filter/i],
-   ['stop',null,null,/no answer text/i],
-   ['stop',null,'{unfinished',/invalid JSON/i],
-   ['stop',null,'[]',/invalid answer object/i]
+  for(const [reason,body,error] of [
+   ['max_tokens',undefined,/token/i],
+   ['refusal',undefined,/refus/i],
+   ['schema_enforcement_failed',undefined,/finish/i],
+   ['end_turn','',/no answer text/i],
+   ['end_turn','{unfinished',/invalid JSON/i],
+   ['end_turn','[]',/invalid answer object/i]
   ] as const){
-   finishReason=reason;refusal=declined;contentOverride=body;
+   finishReason=reason;contentOverride=body;
    await run(['--force']);
    const job=JSON.parse(await readFile(join(dir,'data/state/generation.json'),'utf8')).Q0002;
    assert.equal(job.status,'failed');assert.match(job.error,error);
@@ -190,4 +200,13 @@ test('long-form profile rejects short answers while legacy records remain readab
  const a={questionId:q.id,status:'ready',inputHash:q.contentHash,generatedAt:new Date().toISOString(),model:'gpt-6-astra',promptVersion:'grounded-longform-v2',sourceUrls:[q.source.url,q.links[0].url],locales:{en:t,'zh-TW':t,ja:t}};
  assert.throws(()=>validateAnswer(a,q,[q.links[0].url]),/length|long.form|篇幅/i);
  assert.doesNotThrow(()=>validateAnswer({...a,promptVersion:'grounded-four-sections-v1'},q,[q.links[0].url]));
+ assert.throws(()=>validateAnswer({...a,promptVersion:PROMPT_VERSION},q,[q.links[0].url]),/one-sentence summary/);
+ const full=(body:string)=>({...t,principle:body,tradeoff:body,implementation:body,production:body});
+ const v2={...a,locales:{en:full('Plain words explain it. '.repeat(50)),'zh-TW':full('這是舊版長文說明。'.repeat(55)),ja:full('これは旧版の説明です。'.repeat(45))}};
+ assert.doesNotThrow(()=>validateAnswer(v2,q,[q.links[0].url]),'answers from the previous prompt keep their own limits');
+});
+
+test('short articles hand their unused share of the source budget to longer ones',()=>{
+ const text=(n:number)=>'x'.repeat(n),result=boundSources([{url:'a',text:text(900)},{url:'b',text:text(100)},{url:'c',text:text(200)}],1000);
+ assert.deepEqual(result.map(s=>[s.url,s.text.length]),[['a',700],['b',100],['c',200]]);
 });

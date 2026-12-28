@@ -8,17 +8,20 @@ import rehypeStringify from 'rehype-stringify';
 import type {Root, Nodes, Paragraph} from 'mdast';
 import type {VFile} from 'vfile';
 
-// Generated answers are plain text. Only opt-in math is interpreted; underscores,
-// angle brackets, code snippets, and Markdown-looking text retain their spelling.
+// Generated answers are plain text. Only opt-in math and fenced code are interpreted; underscores,
+// angle brackets, inline code, and Markdown-looking text retain their spelling.
 function preservePlainText(){
  return (tree:Root,file:VFile)=>{
-  const math:Extract<Nodes,{type:'math'|'inlineMath'}>[]=[];
+  const kept:Extract<Nodes,{type:'math'|'inlineMath'|'code'}>[]=[];
+  const source=String(file.data.originalProse??file);
   function collect(node:Nodes){
-   if(node.type==='math'||node.type==='inlineMath')math.push(node);
+   if(node.type==='math'||node.type==='inlineMath')kept.push(node);
+   // Indented text also parses as code but must stay literal; only explicit fences are blocks.
+   else if(node.type==='code'){if(source.startsWith('```',node.position!.start.offset!))kept.push({...node,value:node.value.replaceAll('\uE000','$')});}
    else if('children' in node)node.children.forEach(collect);
   }
   collect(tree);
-  const source=String(file.data.originalProse??file),children:Root['children']=[];
+  const children:Root['children']=[];
   let paragraph:Paragraph={type:'paragraph',children:[]},offset=0;
   function flush(){if(paragraph.children.length)children.push(paragraph);paragraph={type:'paragraph',children:[]};}
   function append(text:string){
@@ -27,9 +30,9 @@ function preservePlainText(){
     if(line)paragraph.children.push({type:'text',value:line});
    });
   }
-  for(const node of math){
+  for(const node of kept){
    append(source.slice(offset,node.position!.start.offset!));
-   if(node.type==='math'){flush();children.push(node);}
+   if(node.type!=='inlineMath'){flush();children.push(node);}
    else paragraph.children.push(node);
    offset=node.position!.end.offset!;
   }
@@ -46,7 +49,7 @@ function titleNotation(){
    paragraph.children=paragraph.children.flatMap(node=>{
     if(node.type!=='text')return [node];
     const parts:Paragraph['children']=[];
-    const pattern=/\b1\/sqrt\(d_k\)|\bO\(1\)|\bn\s*>\s*1\b|<\s*100\s*ms\b/g;
+    const pattern=/\b1\/(?:sqrt\(d_k\)|√d_k\b)|\bO\(1\)|\bn\s*>\s*1\b|<\s*100\s*ms\b/g;
     let offset=0;
     for(const match of node.value.matchAll(pattern)){
      parts.push({type:'text',value:node.value.slice(offset,match.index)});

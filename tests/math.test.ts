@@ -47,7 +47,7 @@ test('existing currency examples remain literal and may coexist with math',()=>{
 
 test('question titles render formulas without changing code, currencies or technical names',async()=>{
  const {renderQuestionTitle}=await import('../src/lib/prose');
- for(const title of ['Scale 1/sqrt(d_k).','An O(1) cache','Integers where n > 1','Latency <100 ms','Explicit $x^2$']){
+ for(const title of ['Scale 1/sqrt(d_k).','為什麼 1/√d_k 很重要','An O(1) cache','Integers where n > 1','Latency <100 ms','Explicit $x^2$']){
   const html=renderQuestionTitle(title);
   assert.equal(parseHTML(html).document.querySelectorAll('.katex').length,1,title);
   assert.doesNotMatch(html,/<p>|katex-display|katex-error/);
@@ -57,4 +57,12 @@ test('question titles render formulas without changing code, currencies or techn
  assert.doesNotMatch(renderQuestionTitle(literal),/class="katex"/);
  assert.equal(parseHTML(renderQuestionTitle('$\\frac{1}{\\sqrt{d_k}}$')).document.querySelectorAll('.katex').length,1);
  assert.doesNotMatch(renderQuestionTitle('<img src=x onerror=alert(1)>'),/<img/);
+});
+
+test('generated prose renders fenced code with indentation and keeps other code-like text literal',()=>{
+ const html=renderAnswerText('Before.\n```python\ndef f(x):\n    price = "$5 and $6"\n    return x < 1  # a_b\n```\nAfter $x$.\n\n    indented stays text');
+ const document=parseHTML(html).document;
+ assert.equal(document.querySelectorAll('pre code').length,1);
+ assert.equal(document.querySelector('pre code')!.textContent,'def f(x):\n    price = "$5 and $6"\n    return x < 1  # a_b\n');
+ assert.equal(document.querySelectorAll('.katex').length,1);assert.match(html,/<p>Before\.<\/p>/);assert.match(html,/indented stays text<\/p>/);
 });

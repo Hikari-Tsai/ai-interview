@@ -25,32 +25,24 @@ test('summary reads the staged snapshot, excludes private files and skips state-
   assert.equal(bounded.counts.questions,89);
   git('reset','--hard','HEAD');writeFileSync(join(cwd,'data/state/sync.json'),'{}');git('add','.');
   const state=collectChanges(cwd);assert.equal(state.contentChanged,false);
-  const message=await commitMessage(state,{key:'test',model:'gpt-6-astra',request:async()=>{throw Error('must not call');}});
+  const message=await commitMessage(state,{key:'test',model:'claude-opus-5-6',request:async()=>{throw Error('must not call');}});
   assert.match(message,/metadata/);
  }finally{rmSync(cwd,{recursive:true,force:true});}
 });
 
-test('model message uses bounded input and Astra parameters; failures fall back',async()=>{
+const reply=(text:string,stop_reason='end_turn')=>new Response(JSON.stringify({id:'msg_test',type:'message',role:'assistant',model:'claude-opus-5-6',content:[{type:'text',text}],stop_reason,stop_sequence:null,usage:{input_tokens:1,output_tokens:1}}),{headers:{'content-type':'application/json'}});
+test('model message uses a bounded Claude request; failures fall back',async()=>{
  const changes={counts:{questions:1,answers:0,sources:0,state:0},contentChanged:true,details:[{path:'data/questions/Q0001.json',status:'M',changes:{original:{before:'Old',after:'New'}}}],omitted:0};
  let calls=0;
- const message=await commitMessage(changes,{key:'test',model:'gpt-6-astra',request:async(_url,init)=>{
-  calls++;const body=JSON.parse(String(init?.body));assert.equal(body.reasoning_effort,'low');assert.ok(body.max_completion_tokens);assert.equal(body.temperature,undefined);
-  return new Response(JSON.stringify({choices:[{finish_reason:'stop',message:{content:JSON.stringify({subject:'chore: clarify Q0001 wording',body:'- Clarify the question wording.'})}}]}));
+ const message=await commitMessage(changes,{key:'test',model:'claude-opus-5-6',request:async(url,init)=>{
+  calls++;assert.match(String(url),/\/v1\/messages$/);const body=JSON.parse(String(init?.body));
+  assert.equal(body.model,'claude-opus-5-6');assert.equal(body.max_tokens,4096);assert.equal(body.output_config.effort,'low');assert.equal(body.temperature,undefined);
+  return reply(JSON.stringify({subject:'chore: clarify Q0001 wording',body:'- Clarify the question wording.'}));
  }});
  assert.equal(calls,1);assert.match(message,/clarify Q0001/);
- for(const request of [async()=>new Response('Failure',{status:500}),async()=>new Response(JSON.stringify({choices:[{finish_reason:'length'}]})),async()=>new Response(JSON.stringify({choices:[{finish_reason:'stop',message:{content:'not JSON'}}]}))]){
-  assert.match(await commitMessage(changes,{key:'test',model:'gpt-6-astra',request}),/^chore: update validated interview data/);
+ for(const response of [()=>new Response('Failure',{status:500}),()=>reply('{}','max_tokens'),()=>reply('{}','refusal'),()=>reply('not JSON')]){
+  let attempts=0;
+  assert.match(await commitMessage(changes,{key:'test',model:'claude-opus-5-6',request:async()=>{attempts++;return response();}}),/^chore: update validated interview data/);
+  assert.equal(attempts,1,'summary failures must not delay the commit with retries');
  }
-});
-
-test('commit summary sends GPT-6.1 Sol compatible parameters',async()=>{
- const changes={counts:{questions:1,answers:0,sources:0,state:0},contentChanged:true,details:[],omitted:0};
- await commitMessage(changes,{key:'test',model:'gpt-6.1-sol',request:async(_url,init)=>{
-  const body=JSON.parse(String(init?.body));
-  assert.equal(body.max_completion_tokens,4096);
-  assert.equal(body.reasoning_effort,'low');
-  assert.equal(body.max_tokens,undefined);
-  assert.equal(body.temperature,undefined);
-  return new Response(JSON.stringify({choices:[{finish_reason:'stop',message:{content:JSON.stringify({subject:'chore: update Q0001',body:'- Update Q0001.'})}}]}));
- }});
 });

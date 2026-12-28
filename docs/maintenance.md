@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:4321. The initial dataset contains **598 real questions** from the upstream README and **8 source-reviewed trilingual answers**. Other answers visibly remain pending; they are not fake generated content. Use “With answers” to practice the complete starter set.
+Open http://127.0.0.1:4321. The initial dataset contains **598 real questions** from the upstream README and a trilingual answer for every one of them: **259 are based on the linked articles** and **339 have no readable article**, so they come from model knowledge and carry a prominent warning. All of them are AI-written; check important details before relying on them. Questions added upstream later stay visibly pending until they are generated.
 
 ## Interaction
 
@@ -63,11 +63,11 @@ Articles are deduplicated by URL, refreshed after a seven-day TTL and checked us
 
 ## Configure a model
 
-Set **LLM_API_KEY** (or OPENAI_API_KEY) and **LLM_MODEL** in the job environment. **LLM_BASE_URL** optionally selects an OpenAI-compatible Chat Completions provider; default is `https://api.openai.com/v1`. The chosen model must support JSON output and the configured request parameters. The Astra integration has been verified with live generation; GPT-6.1 Sol is covered by local request-format tests. API access and quota still depend on the configured account.
+Set **ANTHROPIC_API_KEY** in the job environment. Requests go through the official Anthropic SDK. **CLAUDE_MODEL** is optional and defaults to `claude-opus-5-6`, which requires 30-day data retention on the Claude Console organization. The former `LLM_API_KEY`, `OPENAI_API_KEY`, `LLM_MODEL`, `LLM_BASE_URL` and `LLM_MAX_TOKENS` settings are no longer read and can be removed from the repository.
 
-The workflow currently uses **GPT-6.1 Sol**: `LLM_MODEL=gpt-6.1-sol` and `LLM_BASE_URL=https://api.openai.com/v1`. GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol, and GPT-6 Luna use `max_completion_tokens` and `reasoning_effort: low` without `temperature`. Other provider model names retain the existing `max_tokens` and `temperature: 0.2` request format. Your OpenAI API project must have model access and available quota; selecting a model in Codex does not configure the workflow's API credentials. Changing `LLM_MODEL` makes existing model-generated answers eligible for regeneration because the model is part of each answer's input hash.
+Each answer keeps the model and prompt version that wrote it, and a ready answer is checked against those. Changing `CLAUDE_MODEL` or the prompt therefore affects new, stale and forced generations only; published answers stay online. To rewrite published answers with the current model and prompt, run `npm run generate -- --force`, optionally limited with `GENERATION_IDS`.
 
-For GPT-6 reasoning models, `LLM_MAX_TOKENS` covers both reasoning and visible output tokens. The long-form default is 16,000 and the maximum is 24,000. Truncated responses, refusals, empty responses, and invalid JSON are recorded as failed jobs for later retry; they do not replace the last successful answer. These cases are tested against a local simulated Chat Completions endpoint. To override the token budget in Actions, set the `LLM_MAX_TOKENS` repository Variable; the workflow defaults to 16,000 when it is unset.
+Requests use structured outputs for the JSON shape and `high` effort. `CLAUDE_MAX_TOKENS` covers both thinking and visible output (default 48,000, maximum 64,000); set the repository Variable of the same name to override it in Actions. Truncated responses, refusals, empty responses, and invalid JSON are recorded as failed jobs for later retry; they do not replace the last successful answer. These cases are tested against a local simulated Messages endpoint.
 
 For local jobs, copy `.env.example` to `.env`, edit it locally, then load it with your preferred environment manager. Alternatively Node supports:
 
@@ -75,17 +75,17 @@ For local jobs, copy `.env.example` to `.env`, edit it locally, then load it wit
 node --env-file=.env --import tsx scripts/generate.ts
 ```
 
-Do not commit keys. GitHub Actions uses repository secrets. Missing credentials leave jobs pending; they do not replace source-reviewed starter answers with fabricated output. Source-less questions remain pending until supported evidence exists. Each successful generation is validated for all three languages, the four sections and permitted source URLs. Engineering supplements are labeled explicitly.
+Do not commit keys. GitHub Actions uses repository secrets. Missing credentials leave jobs pending; they do not replace source-reviewed starter answers with fabricated output. Questions without a readable reference article (no link, or only unsupported video/social links) are answered from model knowledge and shown with a prominent warning that the whole answer is LLM-generated. Questions whose article has not been fetched yet, or failed to load, stay pending. Each successful generation is validated for all three languages, the four sections and permitted source URLs. Engineering supplements are labeled explicitly.
 
-`GENERATION_LIMIT` limits model attempts per run (default 10, maximum 1,000 for explicit local migrations). `GENERATION_IDS` optionally restricts a local run to comma-separated question IDs. `LLM_SOURCE_CHAR_LIMIT` caps total source characters per request (default 30,000); `LLM_MAX_TOKENS` caps model output including reasoning (default 16,000). Questions without usable sources do not consume the model-attempt budget. `GENERATION_SOURCE_FETCH_LIMIT` bounds article refetches (default 10). `npm run generate -- --force` explicitly refreshes eligible answers within these limits. Model/prompt/semantic input changes invalidate prior generated content; changes limited to company, topic or tag metadata do not trigger model generation. Stale answers are preserved in data but not displayed as current answers.
+`GENERATION_LIMIT` limits model attempts per run (default 10, maximum 1,000 for explicit local migrations). `GENERATION_IDS` optionally restricts a local run to comma-separated question IDs. `LLM_SOURCE_CHAR_LIMIT` caps total source characters per request (default 120,000, also the maximum); `CLAUDE_MAX_TOKENS` caps model output including thinking (default 48,000). Questions whose linked articles could not be fetched wait for a later run and do not consume the model-attempt budget; questions without any article are answered from the model alone and do. `GENERATION_SOURCE_FETCH_LIMIT` bounds article refetches (default 10). `npm run generate -- --force` explicitly refreshes eligible answers within these limits. Question and source changes invalidate prior generated content; changes limited to company, topic or tag metadata do not trigger model generation. Stale answers are preserved in data but not displayed as current answers.
 
 ## Long-form answer specification
 
-`grounded-longform-v2` rereads the original question, README answer, and up to 30,000 characters of linked article text. Previous answers are never included in the prompt. Traditional Chinese targets 1,800–2,400 non-whitespace characters across the four answer sections; English targets 750–1,100 words, and Japanese 2,000–2,800 characters. The introduction, hints, and source note are additional to those body targets.
+`intuition-first-v3` rereads the original question, README answer, and up to 120,000 characters of linked article text. Previous answers are never included in the prompt. Each answer opens with section 00, a one-sentence answer stored in `summary`, followed by the four answer sections. The principle section moves from intuition to real numbers to the mathematics in small steps. Before returning, the model must review the mathematics against a checklist in the prompt and rewrite anything a reader without a mathematics background could not follow. This review is an instruction to the model, not an independent check.
 
-The validator allows 1,700–2,800 characters for Traditional Chinese, 650–1,400 words for English, and 1,700–3,400 characters for Japanese. This gives the model some room for topic-specific explanations while rejecting short summaries. Each section must also be substantive. The prompt asks for a direct answer, prerequisite explanations, worked examples when useful, assumptions, engineering trade-offs and operational checks in short paragraphs. Engineering supplements must be identified separately from source-backed claims. Length validation is not factual verification.
+Traditional Chinese targets 2,600–3,600 non-whitespace characters across the four answer sections; English targets 1,100–1,700 words, and Japanese 2,900–4,100 characters. The summary, hints, and source note are additional. The validator requires a summary and allows 2,300–4,200 characters, 950–2,100 words, and 2,500–4,800 characters respectively. Each section must also be substantive. Length validation is not factual verification.
 
-The prompt version is part of the input fingerprint, so old short answers are regenerated even if the upstream article is unchanged. Historical records can still be read. Source-reviewed starter answers are also eligible for migration; pinned editorial overrides remain protected. Questions without usable original source articles stay pending. Each model request has a five-minute timeout; rejected or truncated responses are queued for retry without replacing the previous answer text.
+Answers written by earlier prompts have no section 00 and stay valid under their own length limits until their sources change or they are regenerated with `--force`. Pinned editorial overrides remain protected. Questions without a reference article use the same prompt with stricter accuracy rules; `isLlmOnly` in `src/lib/provenance.ts` derives the reader warning from the citations. Each model request has a fifteen-minute timeout; rejected or truncated responses are queued for retry without replacing the previous answer text.
 
 ## Editorial corrections
 
@@ -96,7 +96,7 @@ Store `data/overrides/Q0001.json` with `{ "pin": true, "answer": <complete Answe
 The included workflow supports a daily cron and manual runs. It synchronizes, retries pending generation, tests, type-checks and builds before committing durable data. It deploys that exact build in the same workflow, avoiding the `GITHUB_TOKEN` push-trigger trap. Unchanged scheduled runs skip building and deploying; durable state still passes validation.
 
 1. Push this project to your own GitHub repository.
-2. Set repository secret `LLM_API_KEY` and variable `LLM_MODEL` for automatic answers; optionally set `LLM_BASE_URL`.
+2. Set repository secret `ANTHROPIC_API_KEY` for automatic answers; optionally set variable `CLAUDE_MODEL`.
 3. Select **GitHub Actions** as the Pages build source.
 4. Set variables `SITE_URL` to the Pages host and `BASE_PATH` to `/repository-name` (or `/` for a root/custom-domain site).
 5. Set `DEPLOY_PAGES=true`, or enable deploy in a manual workflow run.

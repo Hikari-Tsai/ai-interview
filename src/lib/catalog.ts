@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Answer, Card, Question, SourceRecord } from './types';
 import {answerInputHash,answerContentHash} from '../../scripts/lib/answers';
+import {isLlmOnly} from './provenance';
 import {readCommunity,communityHash,validateCommunityPaths} from './community';
 const read = (path:string) => JSON.parse(readFileSync(path,'utf8'));
 export function loadCards(): Card[] {
@@ -25,12 +26,13 @@ export function loadCards(): Card[] {
    }
    if(answer?.model==='codex-source-reviewed' && answer.inputHash!==answerContentHash(q)) answer={...answer,status:'stale'};
    const aiGeneratedAt=answer?.generatedAt;
+   const llmOnly=!!answer&&isLlmOnly(answer,q);
    const community=readCommunity(q,sources),contributions=Object.values(community);
    if(contributions.length){
     const generatedAt=[answer?.generatedAt,...contributions.map(a=>a.updatedAt)].filter((v):v is string=>!!v).sort((a,b)=>Date.parse(a)-Date.parse(b)).at(-1)!;
     answer={questionId:q.id,inputHash:communityHash(q,sources),status:'ready',generatedAt,model:'community-reviewed',promptVersion:'community-v1',sourceUrls:[...new Set([...(answer?.sourceUrls??[]),...contributions.flatMap(a=>a.sourceUrls)])],locales:{...(answer?.status==='ready'?answer.locales:{}),...community}};
    }
-   return {...q,answer,community,aiGeneratedAt,communityHash:communityHash(q,sources)};
+   return {...q,answer,community,aiGeneratedAt,llmOnly,communityHash:communityHash(q,sources)};
  }).sort((a,b)=>a.number-b.number);
  validateCommunityPaths(cards);
  return cards;

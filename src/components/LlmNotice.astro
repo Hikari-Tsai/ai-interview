@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+import type {Messages} from '../lib/i18n';
+const {t}=Astro.props as {t:Messages};
+---
+<p class="llm-notice" role="note"><Icon name="warning" size={22}/><strong>{t.llmOnly}</strong></p>

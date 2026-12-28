@@ -3,18 +3,19 @@ import { loadText,fetchArticle,sourcePath } from './lib/sources.ts';
 import { answerInputHash,answerContentHash,validateAnswer,shouldGenerate,buildPrompt,PROMPT_VERSION,boundSources } from './lib/answers.ts';
 import {hash} from './lib/pipeline.ts';
 import {findNewlyStale} from './lib/freshness.ts';
-import {modelParameters} from './lib/model-parameters.ts';
+import Anthropic from '@anthropic-ai/sdk';
+import {answerFormat,claudeSettings,completedText} from './lib/claude.ts';
 import type { Answer, Question, SourceRecord } from '../src/lib/types.ts';
 type Job={status:'ready'|'pending'|'failed';attempts:number;inputHash?:string;sourceHash?:string;nextRetryAt?:string;error?:string;updatedAt:string};
 async function main(){
- const key=process.env.LLM_API_KEY||process.env.OPENAI_API_KEY;
- const model=process.env.LLM_MODEL;
+ const {key,model}=claudeSettings();
+ const client=key?new Anthropic({apiKey:key}):undefined;
  const force=process.argv.includes('--force');
  const selected=new Set((process.env.GENERATION_IDS??'').split(',').filter(Boolean));
  const state=await readJson<Record<string,Job>>('data/state/generation.json',{});
- const maxTokens=limitFromEnv('LLM_MAX_TOKENS',16000,24000);
- const sourceCharacters=limitFromEnv('LLM_SOURCE_CHAR_LIMIT',30000,120000);
- if(maxTokens<100||sourceCharacters<1000)throw new Error('LLM budgets must be at least 100 output tokens and 1000 source characters');
+ const maxTokens=limitFromEnv('CLAUDE_MAX_TOKENS',48000,64000);
+ const sourceCharacters=limitFromEnv('LLM_SOURCE_CHAR_LIMIT',120000,120000);
+ if(maxTokens<100||sourceCharacters<1000)throw new Error('Generation budgets must be at least 100 output tokens and 1000 source characters');
  const cap=limitFromEnv('GENERATION_LIMIT',10,1000);const fetchCap=limitFromEnv('GENERATION_SOURCE_FETCH_LIMIT',10,200);
  let generated=0,attempted=0,fetched=0;
  for(const q of (await readDirectory<Question>('data/questions')).filter(q=>q.active&&(!selected.size||selected.has(q.id)))) {
@@ -35,12 +36,18 @@ async function main(){
    validateAnswer(old,q,q.links.map(l=>l.url),true);
    state[q.id]={status:'ready',attempts:0,inputHash:old.inputHash,sourceHash:dependencyHash,updatedAt:previous?.updatedAt??new Date().toISOString()};continue;
   }
-  let inputHash=answerInputHash(q,grounded.map(r=>({url:r.url,contentHash:r.contentHash})),model??old?.model??'unconfigured');
+  // A ready answer is checked against the model and prompt that wrote it, so changing either
+  // does not take published answers offline. Use --force (optionally with GENERATION_IDS) to upgrade them.
+  const writtenBy=old?.status==='ready'?old:{model,promptVersion:PROMPT_VERSION};
+  let inputHash=answerInputHash(q,grounded.map(r=>({url:r.url,contentHash:r.contentHash})),writtenBy.model,writtenBy.promptVersion);
   if(!force&&!shouldGenerate(old,inputHash)){try{validateAnswer(old,q,grounded.map(r=>r.url),true);continue;}catch{/* invalid old output is retried */}}
   // Preserve last good content while accurately labeling its freshness.
   if(old&&old.status!=='stale')await writeJson(answerFile,{...old,status:'stale'});
-  if(!grounded.length){state[q.id]={...previous,status:'pending',attempts:previous?.attempts??0,inputHash,error:'No supported extracted source material is available yet.',updatedAt:previous?.status==='pending'?previous.updatedAt:new Date().toISOString()};continue;}
-  if(!key||!model){state[q.id]={...previous,status:'pending',attempts:previous?.attempts??0,inputHash,error:'Configure LLM_API_KEY (or OPENAI_API_KEY) and LLM_MODEL.',updatedAt:previous?.status==='pending'?previous.updatedAt:new Date().toISOString()};continue;}
+  // Questions whose links can never supply text are answered from model knowledge and shown with a warning.
+  // Links not fetched yet, or that failed, stay pending so a temporary outage cannot downgrade an answer.
+  const llmOnly=!grounded.length&&q.links.every(l=>records.some(r=>r.url===l.url&&r.status==='unsupported'));
+  if(!grounded.length&&!llmOnly){state[q.id]={...previous,status:'pending',attempts:previous?.attempts??0,inputHash,error:'No supported extracted source material is available yet.',updatedAt:previous?.status==='pending'?previous.updatedAt:new Date().toISOString()};continue;}
+  if(!client){state[q.id]={...previous,status:'pending',attempts:previous?.attempts??0,inputHash,error:'Configure ANTHROPIC_API_KEY.',updatedAt:previous?.status==='pending'?previous.updatedAt:new Date().toISOString()};continue;}
   if(attempted>=cap||(!force&&previous?.nextRetryAt&&Date.parse(previous.nextRetryAt)>Date.now()))continue;
   try {
    const sources:{url:string;text:string}[]=[];
@@ -51,26 +58,18 @@ async function main(){
     sources.push({url:record.url,text});
    }
    // Never fabricate a source-backed answer from an inaccessible link label.
-   if(!sources.length)throw new Error('No extracted article text available; waiting for supported source material.');
+   if(!sources.length&&!llmOnly)throw new Error('No extracted article text available; waiting for supported source material.');
    const actualRecords=await Promise.all(sources.map(s=>readJson<SourceRecord>(sourcePath(s.url),null as any)));
    inputHash=answerInputHash(q,actualRecords.map(r=>({url:r.url,contentHash:r.contentHash})),model);
    dependencyHash=hash(actualRecords.map(r=>({url:r.url,contentHash:r.contentHash})).sort((a,b)=>a.url.localeCompare(b.url)));
    attempted++;
-   const endpoint=new URL(process.env.LLM_BASE_URL||'https://api.openai.com/v1');
-   if(endpoint.protocol!=='https:'&&!(endpoint.protocol==='http:'&&['localhost','127.0.0.1'].includes(endpoint.hostname)))throw new Error('LLM_BASE_URL must use HTTPS (except local providers)');
-   endpoint.pathname=endpoint.pathname.replace(/\/$/,'')+'/chat/completions';
-   const parameters=modelParameters(model,maxTokens);
    const lengthFeedback=previous?.error?.startsWith('Long-form length')
     ?`\nA previous attempt failed the length check: ${previous.error} Regenerate from the supplied original sources. Aim for the middle of each language's requested range. Add missing explanations, assumptions and concrete examples when short; remove repetition when long. Do not merely pad the text.`:'';
-   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${key}`},body:JSON.stringify({model,messages:[{role:'system',content:'You write careful source-grounded interview study notes and valid JSON.'},{role:'user',content:buildPrompt(q,boundSources(sources,sourceCharacters))+lengthFeedback}],response_format:{type:'json_object'},...parameters}),signal:AbortSignal.timeout(300000)});
-   if(!response.ok)throw new Error(`Model HTTP ${response.status}`);
-   const result:any=await response.json();const choice=result.choices?.[0];
-   if(choice?.message?.refusal)throw new Error('Model refused to generate this answer.');
-   if(choice?.finish_reason==='length')throw new Error('Model output reached the token limit; review LLM_MAX_TOKENS before retrying.');
-   if(choice?.finish_reason!=='stop')throw new Error('Model did not finish normally; no answer saved.');
-   if(typeof choice.message?.content!=='string'||!choice.message.content.trim())throw new Error('Model returned no answer text.');
+   // Streaming keeps long generations from hitting HTTP timeouts; max_tokens covers thinking and visible text.
+   const message=await client.messages.stream({model,max_tokens:maxTokens,output_config:{effort:'high',format:answerFormat},system:'You write careful interview study notes and valid JSON.',messages:[{role:'user',content:buildPrompt(q,boundSources(sources,sourceCharacters))+lengthFeedback}]},{signal:AbortSignal.timeout(900000)}).finalMessage();
+   const text=completedText(message);
    let payload:unknown;
-   try{payload=JSON.parse(choice.message.content);}catch{throw new Error('Model returned invalid JSON; no answer saved.');}
+   try{payload=JSON.parse(text);}catch{throw new Error('Model returned invalid JSON; no answer saved.');}
    if(!payload||typeof payload!=='object'||Array.isArray(payload))throw new Error('Model returned an invalid answer object.');
    // Original-question provenance is deterministic; article citations remain model-selected and validated.
    const cited=(payload as {sourceUrls?:unknown}).sourceUrls;
@@ -102,6 +101,6 @@ async function main(){
   console.log(`${id}: marked stale after a shared source changed during generation`);
  }
  await writeJson('data/state/generation.json',state);
- console.log(`Generated ${generated}; attempted ${attempted}; ${Object.values(state).filter(j=>j.status!=='ready').length} pending/failed jobs. ${key&&model?'Provider configured.':'No model requests made: credentials/model missing.'}`);
+ console.log(`Generated ${generated}; attempted ${attempted}; ${Object.values(state).filter(j=>j.status!=='ready').length} pending/failed jobs. ${client?`Model: ${model}.`:'No model requests made: ANTHROPIC_API_KEY is missing.'}`);
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1;});

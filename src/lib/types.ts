@@ -9,6 +9,7 @@ export interface Question {
 }
 export interface AnswerText {
   title: string; intent: string; hint: string[];
+  summary?: string; // Section 00; absent from answers written before intuition-first-v3.
   principle: string; tradeoff: string; implementation: string; production: string;
   supplementNote: string;
 }
@@ -21,7 +22,7 @@ export interface CommunityAnswer extends AnswerText {
  questionId:string;locale:Locale;authors:string[];updatedAt:string;reviewedAgainst:string;
  sourceUrls:string[];advanced?:string;needsReview:boolean;
 }
-export interface Card extends Question { answer?: Answer;community?:Partial<Record<Locale,CommunityAnswer>>;communityHash?:string;aiGeneratedAt?:string }
+export interface Card extends Question { answer?: Answer;community?:Partial<Record<Locale,CommunityAnswer>>;communityHash?:string;aiGeneratedAt?:string;llmOnly?:boolean }
 export interface SourceRecord {
   url: string; title: string; status: 'ok' | 'failed' | 'unsupported';
   contentHash?: string; checkedAt: string; etag?: string; lastModified?: string; error?: string;

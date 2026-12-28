@@ -77,3 +77,11 @@ main{padding:43px 56px 24px;min-width:0;max-width:1130px;width:100%;margin:0 aut
 .company-option input:checked+.company-tag,.company-tags .company-tag[aria-pressed=true]{background:var(--company-ink,var(--accent-dark));color:var(--company-bg,#f2f4ef);font-weight:600}
 .company-option input:focus-visible+.company-tag{outline:3px solid var(--accent);outline-offset:2px}
 .company-tags .company-tag:hover{filter:brightness(.96)}
+.answer-roadmap.has-summary{grid-template-columns:repeat(5,1fr)}
+@media(max-width:760px){.answer-roadmap.has-summary{grid-template-columns:repeat(4,1fr)}.has-summary a:first-child{grid-column:1/-1;flex-direction:row}}
+#summary p{font-size:16px;font-weight:500;color:#33463a}
+.llm-notice{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:14px 16px;border:2px solid #c2410c;border-radius:8px;background:#fff3e6;color:#8a2c06;font-size:16px;line-height:1.6}
+.llm-notice svg{flex:none}
+.answer-prose pre{margin:14px 0;padding:14px 16px;overflow-x:auto;border:1px solid #dfe5d6;border-radius:8px;background:#f4f7ef}
+.answer-prose pre code{font:13.5px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;color:#2c3b30;white-space:pre;overflow-wrap:normal}
+@media(max-width:350px){.site-header:has(.project-star){padding-inline:10px;gap:4px}.header-actions:has(.project-star) .project-star{font-size:13px;padding-inline:7px;gap:5px}}

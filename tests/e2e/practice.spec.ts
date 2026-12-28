@@ -7,7 +7,7 @@ test('card hides answer, hint is independent, reveal has four source-linked sect
  await expect(page.locator('article[data-question]')).toHaveCount(1);
  await expect(page.locator('#answer-panel')).toBeHidden();await expect(page.locator('#hint-panel')).toBeHidden();
  await page.locator('#hint-button').click();await expect(page.locator('#hint-panel')).toBeVisible();await expect(page.locator('#answer-panel')).toBeHidden();
- await page.locator('#answer-button').click();await expect(page.locator('.answer-section')).toHaveCount(4);
+ await page.locator('#answer-button').click();for(const id of ['principle','tradeoff','implementation','production'])await expect(page.locator(`#${id}.answer-section`)).toBeVisible();
  await expect(page.locator('#answer-panel a[href*="github.com/pallavi-shekhar/"]').first()).toBeVisible();
  await page.locator('#next').click();await expect(page).toHaveURL(/Q0002/);await expect(page.locator('#answer-panel')).toBeHidden();await expect(page.locator('#hint-panel')).toBeHidden();
  await loaded(page);await page.locator('#previous').click();await expect(page).toHaveURL(/Q0001/);expect(errors).toEqual([]);

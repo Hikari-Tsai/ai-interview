@@ -2,8 +2,8 @@
   "url": "https://outcomeschool.com/blog/positional-encoding-in-transformers",
   "title": "What is Positional Encoding in Transformers? Sinusoidal, Learned, RoPE, and ALiBi Explained",
   "status": "ok",
-  "contentHash": "4e420065cda7b69f72e2c987cb6b620a767d09aff9f1a0fe7c676bd9b3b70b1c",
-  "checkedAt": "2026-12-23T08:44:46.637Z",
-  "etag": "W/\"7607f825c65cf5abf087cf2290b81e2e\"",
-  "lastModified": "Wed, 23 Dec 2026 08:44:46 GMT"
+  "contentHash": "662e5a3b1bb40c43297476882ea413e27287c96991a926f4b8b5db8475207c58",
+  "checkedAt": "2026-12-28T05:04:17.351Z",
+  "etag": "W/\"d4150a0b405c1e6a0fea7fa7d7aaab03\"",
+  "lastModified": "Mon, 28 Dec 2026 05:04:19 GMT"
 }

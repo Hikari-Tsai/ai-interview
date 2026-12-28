@@ -25,7 +25,8 @@ concurrency:
 jobs:
   update-build-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # Ten generations may take up to fifteen minutes each, and data is committed only at the end.
+    timeout-minutes: 180
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -53,11 +54,9 @@ jobs:
       - name: Retry pending generation
         if: github.event_name != 'push'
         env:
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          LLM_MODEL: ${{ vars.LLM_MODEL }}
-          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
-          LLM_MAX_TOKENS: ${{ vars.LLM_MAX_TOKENS || '16000' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'claude-opus-5-6' }}
+          CLAUDE_MAX_TOKENS: ${{ vars.CLAUDE_MAX_TOKENS || '48000' }}
           GENERATION_LIMIT: 10
           GENERATION_SOURCE_FETCH_LIMIT: 30
         run: npm run generate
@@ -84,10 +83,8 @@ jobs:
       - name: Commit validated durable data
         if: github.event_name != 'push'
         env:
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          LLM_MODEL: ${{ vars.LLM_MODEL }}
-          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'claude-opus-5-6' }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

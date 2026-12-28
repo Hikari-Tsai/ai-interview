@@ -10,6 +10,10 @@ on:
         description: Deploy configured GitHub Pages site
         type: boolean
         default: false
+      question_ids:
+        description: Rewrite these answers now, for example Q0064 or Q0064,Q0065 (at most 10 per run)
+        type: string
+        default: ''
   schedule:
     - cron: '17 2 * * *'
   push:
@@ -59,7 +63,17 @@ jobs:
           CLAUDE_MAX_TOKENS: ${{ vars.CLAUDE_MAX_TOKENS || '48000' }}
           GENERATION_LIMIT: 10
           GENERATION_SOURCE_FETCH_LIMIT: 30
-        run: npm run generate
+          QUESTION_IDS: ${{ inputs.question_ids }}
+        run: |
+          ids="$(printf '%s' "$QUESTION_IDS" | tr -d '[:space:]')"
+          if [ -z "$ids" ]; then
+            npm run generate
+          elif printf '%s' "$ids" | grep -Eq '^Q[0-9]{4}(,Q[0-9]{4}){0,9}$'; then
+            GENERATION_IDS="$ids" npm run generate -- --force
+          else
+            echo 'question_ids must be 1 to 10 IDs such as Q0064,Q0065' >&2
+            exit 1
+          fi
       - name: Detect changed site inputs
         id: changes
         env:

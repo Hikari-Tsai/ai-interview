@@ -5,6 +5,7 @@ import Icon from './Icon.astro';
 import {companyName,companyStyle} from '../lib/companies';
 import site from '../config/site.json';
 import {pathFor} from '../lib/i18n';
+import {answerKind} from '../lib/session';
 import Sources from './Sources.astro';
 import Contribute from './Contribute.astro';
 import LlmNotice from './LlmNotice.astro';
@@ -15,7 +16,7 @@ import 'katex/dist/katex.min.css';
 const {card,t,locale}=Astro.props as {card:Card;t:Messages;locale:Locale};
 const answer=card.answer?.status==='ready'?card.answer.locales[locale]:undefined;
 const community=card.community?.[locale];
-const llmOnly=!!answer&&!community&&card.llmOnly;
+const llmOnly=!!answer&&answerKind(card,locale)==='llm';
 const answerDate=community?.updatedAt??card.aiGeneratedAt??card.answer?.generatedAt;
 const steps=(['summary','principle','tradeoff','implementation','production'] as const).flatMap((key,i)=>{
  const text=answer?.[key];

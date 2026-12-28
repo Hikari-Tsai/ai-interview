@@ -79,3 +79,16 @@ test('contribution entries work independently of answer disclosure, locale and a
  await page.setViewportSize({width:390,height:844});await page.goto('/zh-TW/questions/Q0044/?ready=1&tag=agents');await loaded(page);await page.locator('.discussion-options summary').click();
  await expect(page.locator('[data-contribution=new-discussion]')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });
+test('answer filters split reference-backed and LLM-only questions and match the on-page warning',async({page})=>{
+ await page.goto(start);await loaded(page);
+ const total=Number(await page.locator('#result-count').innerText()),count=(kind:string)=>page.locator(`label:has(#answer-${kind}) .tag-count`).innerText().then(Number);
+ const reference=await count('reference'),llm=await count('llm');
+ await page.locator('label:has(#answer-reference)').click();await expect(page).toHaveURL(/\?answer=reference$/);
+ await expect(page.locator('#result-count')).toHaveText(String(reference));await expect(page.locator('.llm-notice')).toHaveCount(0);
+ await page.locator('label:has(#answer-llm)').click();await expect(page.locator('#result-count')).toHaveText(String(reference+llm));
+ await page.locator('label:has(#answer-reference)').click();await expect(page).not.toHaveURL(/questions\/Q0001\//);await loaded(page);
+ await expect(page.locator('#result-count')).toHaveText(String(llm));await expect(page.locator('#answer-llm')).toBeChecked();await expect(page.locator('.llm-notice')).toHaveCount(2);
+ await page.goto(start+'?ready=1');await loaded(page);
+ await expect(page.locator('#answer-reference')).toBeChecked();await expect(page.locator('#answer-llm')).toBeChecked();await expect(page.locator('#result-count')).toHaveText(String(reference+llm));
+ expect(reference+llm).toBeLessThanOrEqual(total);
+});

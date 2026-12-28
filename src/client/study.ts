@@ -37,7 +37,7 @@ async function setup(){
   const filtered=filterCards(cards,filters,meta.locale);
   deck=orderedIds(filtered,filters.mode,filters.seed,filters.anchor);
   const current=deck.indexOf(meta.id);
-  const historyKey=JSON.stringify({locale:meta.locale,tags:[...filters.tags].sort(),match:filters.match,company:filters.company,search:filters.search,ready:filters.ready});
+  const historyKey=JSON.stringify({locale:meta.locale,tags:[...filters.tags].sort(),match:filters.match,company:filters.company,search:filters.search,answers:filters.answers});
   visits=historyFor(visits,historyKey,meta.id);persistVisits();
   // An unfiltered retired permalink remains readable, but does not re-enter active decks.
   const retired=cards.find(c=>c.id===meta.id)?.active===false && !params.size;
@@ -46,7 +46,7 @@ async function setup(){
   $('#result-count').textContent=String(deck.length);$('#deck-count').textContent=String(deck.length);
   $<HTMLInputElement>('#search').value=filters.search;all<HTMLInputElement>('input[name=company]').forEach(input=>input.checked=input.value===filters.company);
   all<HTMLButtonElement>('[data-filter-company]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filterCompany===filters.company)));
-  $<HTMLInputElement>('#ready').checked=filters.ready;
+  all<HTMLInputElement>('input[name=answer]').forEach(input=>input.checked=filters.answers.some(kind=>kind===input.value));
   all<HTMLInputElement>('input[name=tag]').forEach(c=>c.checked=filters.tags.includes(c.value));
   all<HTMLButtonElement>('[data-match]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.match===filters.match)));
   all<HTMLButtonElement>('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===filters.mode)));
@@ -79,7 +79,7 @@ async function setup(){
   const el=event.target as HTMLInputElement;
   if(el.name==='tag'){params.delete('tag');all<HTMLInputElement>('input[name=tag]:checked').forEach(c=>params.append('tag',c.value));}
   else if(el.name==='company'){if(!el.checked)return;el.value?params.set('company',el.value):params.delete('company');}
-  else if(el.name==='ready'){el.checked?params.set('ready','1'):params.delete('ready');}
+  else if(el.name==='answer'){params.delete('ready');params.delete('answer');all<HTMLInputElement>('input[name=answer]:checked').forEach(c=>params.append('answer',c.value));}
   else return;
   apply(true);
  });
@@ -94,7 +94,7 @@ async function setup(){
  }));
  all<HTMLButtonElement>('[data-add-tag]').forEach(button=>button.addEventListener('click',()=>{if(!params.getAll('tag').includes(button.dataset.addTag!))params.append('tag',button.dataset.addTag!);apply(true);}));
  all<HTMLButtonElement>('[data-reset]').forEach(button=>button.addEventListener('click',()=>{const mode=readFilters(params).mode;params=new URLSearchParams();if(mode==='random')params.set('mode','random');apply(true);}));
- $('#next').addEventListener('click',event=>{const next=$<HTMLAnchorElement>('#next');if(next.getAttribute('aria-disabled')==='true'){event.preventDefault();return;}if(next.dataset.reshuffle==='true'){event.preventDefault();params.set('seed',String(freshSeed()));params.delete('anchor');const f=readFilters(params);let shuffled=orderedIds(filterCards(cards,f),'random',f.seed);if(shuffled[0]===meta.id&&shuffled.length>1){params.set('anchor',shuffled[1]);shuffled=orderedIds(filterCards(cards,f),'random',f.seed,shuffled[1]);}visits=undefined;try{sessionStorage.removeItem('recall-visits');}catch{}location.assign(questionUrl(shuffled[0],params));}else if(next.dataset.target){visit(next.dataset.target,'next');}});
+ $('#next').addEventListener('click',event=>{const next=$<HTMLAnchorElement>('#next');if(next.getAttribute('aria-disabled')==='true'){event.preventDefault();return;}if(next.dataset.reshuffle==='true'){event.preventDefault();params.set('seed',String(freshSeed()));params.delete('anchor');const f=readFilters(params);let shuffled=orderedIds(filterCards(cards,f,meta.locale),'random',f.seed);if(shuffled[0]===meta.id&&shuffled.length>1){params.set('anchor',shuffled[1]);shuffled=orderedIds(filterCards(cards,f,meta.locale),'random',f.seed,shuffled[1]);}visits=undefined;try{sessionStorage.removeItem('recall-visits');}catch{}location.assign(questionUrl(shuffled[0],params));}else if(next.dataset.target){visit(next.dataset.target,'next');}});
  $('#previous').addEventListener('click',event=>{const prev=$('#previous');if(prev.getAttribute('aria-disabled')==='true')event.preventDefault();else if(prev.dataset.target)visit(prev.dataset.target,'previous');});
  addEventListener('popstate',()=>{params=new URLSearchParams(location.search);render();});
  document.addEventListener('keydown',event=>{const target=event.target as HTMLElement;if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||target.closest('input,select,textarea,button,summary,[contenteditable]'))return;const button=event.key==='ArrowLeft'?$('#previous'):event.key==='ArrowRight'?$('#next'):undefined;if(button&&button.getAttribute('aria-disabled')!=='true'){event.preventDefault();button.click();}});

@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import {companyName,companyStyle} from '../lib/companies';
 import {type Messages,tagLabel} from '../lib/i18n';
+import {answerKind} from '../lib/session';
 import type {Card,Locale} from '../lib/types';
 const {cards,t,locale}=Astro.props as {cards:Card[];t:Messages;locale:Locale};
 const tags=[...new Set(cards.filter(c=>c.active).flatMap(c=>c.tags))];
@@ -17,7 +18,7 @@ const companies=[...new Set(cards.filter(c=>c.active).flatMap(c=>c.companies.map
    <div class="match-control"><span>{t.match}</span><div class="small-segment"><button type="button" data-match="any" aria-pressed="true">{t.any}</button><button type="button" data-match="all" aria-pressed="false">{t.all}</button></div></div>
    <div class="tag-options">{tags.map(tag=><label class="tag-option"><input type="checkbox" name="tag" value={tag}/><span class="custom-check"><Icon name="check" size={11}/></span><span>{tagLabel(t,tag)}</span><span class="tag-count">{cards.filter(c=>c.active&&c.tags.includes(tag)).length}</span></label>)}</div>
   </fieldset>
-  <div class="filter-section status-filter"><label class="tag-option"><input type="checkbox" name="ready" id="ready" value="1"/><span class="custom-check"><Icon name="check" size={11}/></span><span>{t.ready}</span><span class="tag-count">{cards.filter(c=>c.active&&c.answer?.status==='ready'&&c.answer.locales[locale]).length}</span></label></div>
+  <div class="filter-section status-filter" role="group" aria-label={t.answerFilter}>{([['reference',t.withReference],['llm',t.withoutReference]] as const).map(([kind,label])=><label class="tag-option"><input type="checkbox" name="answer" id={`answer-${kind}`} value={kind}/><span class="custom-check"><Icon name="check" size={11}/></span><span>{label}</span><span class="tag-count">{cards.filter(c=>c.active&&answerKind(c,locale)===kind).length}</span></label>)}</div>
   <fieldset class="filter-section company-filter"><legend>{t.company}</legend><div class="company-options">
    <label class="company-option"><input type="radio" name="company" value="" checked/><span class="company-tag">{t.allCompanies}</span></label>
    {companies.map(company=><label class="company-option"><input type="radio" name="company" value={company}/><span class="company-tag" style={companyStyle(company)}><span>{company}</span><span class="company-count">{cards.filter(c=>c.active&&c.companies.some(name=>companyName(name)===company)).length}</span></span></label>)}

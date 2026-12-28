@@ -29,7 +29,7 @@ npm run dev
 
 Open [the local website](http://127.0.0.1:4321).
 
-The dataset contains **598 questions**. Select **With answers** to practice questions with an answer in the current language. Each answer opens with a one-sentence answer, then explains the principle from intuition to numbers to mathematics. Answers with a linked article are written from the original question and that article. Traditional Chinese explanations target **2,600–3,600 characters**, with equivalent detail in English and Japanese. Questions without a readable reference article are answered entirely by an LLM and carry a **prominent warning to verify them yourself**.
+The dataset contains **598 questions**. Select **With reference answers** for answers based on articles, or **No reference (LLM’s own answer)** for answers written by an LLM alone; select both to practice every question with an answer in the current language. Each answer opens with a one-sentence answer, then explains the principle from intuition to numbers to mathematics. Answers with a linked article are written from the original question and that article. Traditional Chinese explanations target **2,600–3,600 characters**, with equivalent detail in English and Japanese. Questions without a readable reference article are answered entirely by an LLM and carry a **prominent warning to verify them yourself**.
 
 See the [maintenance and deployment guide](docs/maintenance.md) for setup, synchronization, and GitHub Pages deployment.
 

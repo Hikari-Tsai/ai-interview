@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterCards, orderedIds, readFilters } from '../src/lib/session.ts';
+import { answerKind, filterCards, orderedIds, readFilters } from '../src/lib/session.ts';
 import type { Card } from '../src/lib/types.ts';
 const cards = [
  {id:'Q0003',number:3,tags:['rag','production'],companies:['OpenAI'],original:'Deploy a retrieval system',active:true},
@@ -20,6 +20,26 @@ test('search handles localized titles and combines with company',()=>{
  const localized=[{...cards[0],answer:{locales:{'zh-TW':{title:'檢索系統'}}}}] as Card[];
  assert.equal(filterCards(localized,{...readFilters(new URLSearchParams()),search:'檢索',company:'OpenAI'}).length,1);
  assert.equal(filterCards(localized,{...readFilters(new URLSearchParams()),company:'Meta'}).length,0);
+});
+test('answer filters separate reference-backed from LLM-only answers per language',()=>{
+ const locales={'zh-TW':{title:'題目'},en:{title:'Question'}};
+ const answered=[
+  {...cards[1],answer:{status:'ready',locales}},
+  {...cards[2],answer:{status:'ready',locales},llmOnly:true},
+  {...cards[0],answer:{status:'ready',locales},llmOnly:true,community:{en:{}}},
+  {...cards[0],id:'Q0005',number:5,answer:{status:'stale',locales}},
+  {...cards[0],id:'Q0006',number:6},
+ ] as unknown as Card[];
+ const ids=(query:string,locale:'zh-TW'|'en'|'ja'='zh-TW')=>filterCards(answered,readFilters(new URLSearchParams(query)),locale).map(c=>c.id);
+ assert.deepEqual(ids('answer=reference'),['Q0001']);
+ assert.deepEqual(ids('answer=llm'),['Q0002','Q0003']);
+ assert.deepEqual(ids('answer=llm','en'),['Q0002'],'a community answer replaces the LLM answer in its own language');
+ assert.deepEqual(ids('answer=reference','en'),['Q0001','Q0003']);
+ assert.deepEqual(ids('answer=reference&answer=llm'),['Q0001','Q0002','Q0003']);
+ assert.deepEqual(ids('ready=1'),['Q0001','Q0002','Q0003'],'older shared links still mean any answer');
+ assert.deepEqual(ids('answer=llm','ja'),[]);
+ assert.deepEqual(ids('answer=evil').length,5);
+ assert.equal(answerKind(answered[3],'en'),undefined);
 });
 test('seeded random contains every eligible card once and is reproducible',()=>{
  const deck=filterCards(cards,readFilters(new URLSearchParams()));

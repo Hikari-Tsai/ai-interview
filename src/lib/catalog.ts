@@ -38,7 +38,8 @@ export function loadCards(): Card[] {
  return cards;
 }
 export function publicIndex(cards:Card[]) {
- return cards.map(c=>({id:c.id,number:c.number,original:c.original,topic:c.topic,tags:c.tags,companies:c.companies,active:c.active,
+ return cards.map(c=>({id:c.id,number:c.number,original:c.original,topic:c.topic,tags:c.tags,companies:c.companies,active:c.active,llmOnly:c.llmOnly||undefined,
+ community:c.community&&Object.keys(c.community).length?Object.fromEntries(Object.keys(c.community).map(l=>[l,{}])):undefined,
  answer:c.answer?{status:c.answer.status,locales:Object.fromEntries(Object.entries(c.answer.locales).map(([l,a])=>[l,{title:a?.title}]))}:undefined}));
 }
 export function dataUpdatedAt(cards:Card[]):string|undefined {

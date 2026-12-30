@@ -8,7 +8,7 @@
   "tags": [
     "agents"
   ],
-  "originalAnswer": "- Answer: [How does Function Calling work in LLMs?](https://outcomeschool.com/blog/how-does-function-calling-work-in-llms) and [How does Constrained Decoding work?](https://outcomeschool.com/blog/constrained-decoding)",
+  "originalAnswer": "- Answer: [How does Function Calling work in LLMs?](https://outcomeschool.com/blog/how-does-function-calling-work-in-llms) and [How does Constrained Decoding work?](https://outcomeschool.com/blog/constrained-decoding) and [What are Structured Outputs in LLMs and How Do They Work?](https://outcomeschool.com/blog/structured-outputs-in-llms)",
   "links": [
     {
       "title": "How does Function Calling work in LLMs?",
@@ -17,17 +17,21 @@
     {
       "title": "How does Constrained Decoding work?",
       "url": "https://outcomeschool.com/blog/constrained-decoding"
+    },
+    {
+      "title": "What are Structured Outputs in LLMs and How Do They Work?",
+      "url": "https://outcomeschool.com/blog/structured-outputs-in-llms"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "053bd513f6cea9568363a66043a4cfe84edc4e18",
+    "commit": "a0af6e7b854c3e008742e34934f910ec9a00ce92",
     "path": "README.md",
     "lineStart": 1206,
     "lineEnd": 1207,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/053bd513f6cea9568363a66043a4cfe84edc4e18/README.md#L1206-L1207"
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/a0af6e7b854c3e008742e34934f910ec9a00ce92/README.md#L1206-L1207"
   },
-  "contentHash": "c935fca919984aa47e0851a06ac801c0e103cc9607bcfb9c52b19847ea36d65e",
+  "contentHash": "70d7e028b437f26b3e4b0e6acba695d8ee84cbb6ad4090a1fb69f88cab784d69",
   "id": "Q0354",
   "number": 354,
   "active": true

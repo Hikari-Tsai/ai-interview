@@ -6,22 +6,26 @@
   "tags": [
     "multimodal"
   ],
-  "originalAnswer": "- Answer: [How do Image Embeddings work?](https://outcomeschool.com/blog/how-do-image-embeddings-work)",
+  "originalAnswer": "- Answer: [How do Image Embeddings work?](https://outcomeschool.com/blog/how-do-image-embeddings-work) and [What is Multimodal RAG and How Does It Work?](https://outcomeschool.com/blog/multimodal-rag)",
   "links": [
     {
       "title": "How do Image Embeddings work?",
       "url": "https://outcomeschool.com/blog/how-do-image-embeddings-work"
+    },
+    {
+      "title": "What is Multimodal RAG and How Does It Work?",
+      "url": "https://outcomeschool.com/blog/multimodal-rag"
     }
   ],
   "source": {
     "repo": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise",
-    "commit": "a0af6e7b854c3e008742e34934f910ec9a00ce92",
+    "commit": "cbd21a27d1332607aab9a8f185b11ead1fe820f7",
     "path": "README.md",
-    "lineStart": 387,
-    "lineEnd": 388,
-    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/a0af6e7b854c3e008742e34934f910ec9a00ce92/README.md#L387-L388"
+    "lineStart": 388,
+    "lineEnd": 389,
+    "url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/cbd21a27d1332607aab9a8f185b11ead1fe820f7/README.md#L388-L389"
   },
-  "contentHash": "4beb20528a704b5008f868a9462c3e31b683334dc32d1ecd37b280ba51655088",
+  "contentHash": "f1aaaf689dead34e179740038b0530bd066a53edd27c3dae5887b5e9300f58bf",
   "id": "Q0097",
   "number": 97,
   "active": true
